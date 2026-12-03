@@ -40,6 +40,8 @@ Develop the trading agents:
 
 Prepare the simulation: Give each agent an identical starting balance of $10,000. Ensure that all agents use the same market data and simulated news, and that the same transaction costs and trading restrictions apply wherever they can trade. Transaction costs are 5 basis points per side, and open shorts accrue an 8 percent annual borrow charge. Risk limits cap a single position at 25 percent of equity, a single short at 20 percent, and total short exposure at 50 percent.
 
+The live simulator and the walk-forward experiment deliberately differ here, and that distinction matters. In the live simulation, each agent uses its own strategy-specific position sizing and hold limits. In the walk-forward experiment, every model is reduced to a daily score and then put through the same top-ten selection and next-open execution rule, so portfolio construction is held constant and the scores are what get compared.
+
 Run historical simulations: Advance the simulation one daily market bar at a time. Agents can only access information available at the current point in the simulation. Orders execute at the next market bar's opening price to prevent agents from using future prices when making decisions.
 
 Train the neural network: Allow Neural AI to train using previously recorded data. As the simulation progresses, automatically retrain it at scheduled intervals. Training data must stop at the current simulation point, and the updated model can only make predictions on future, unseen bars. A model trained through a bar is never used to score that bar or anything earlier.
@@ -79,24 +81,24 @@ The simulator was built using Python, FastAPI, React, and SQLite. Four live agen
 
 The walk-forward experiment evaluated every model out of sample from November 15, 2021 through November 13, 2026. Trades were executed at the following trading day's opening price, with 5 basis points per side in transaction costs. No real money was used.
 
-The experiment tracked results for all six models. Combined AI returned 133.46%, Price AI 101.45%, Gradient Boosting 94.84%, Random Forest 80.61%, Neural Network 64.48%, and News AI 22.57%, against a 61.29% buy-and-hold SPY benchmark. Combined AI achieved the highest return and the lowest maximum drawdown of the six models at 16.40%, while News AI had the highest maximum drawdown at 28.37%. The benchmark reports return only, so it is not part of the drawdown comparison. Only Price AI and Combined AI reached the $20,000 target, which represents doubling the starting capital, and neither model reached 100% return in two separate folds.
+The experiment tracked results for all six models. Combined AI returned 133.46%, Price AI 101.45%, Gradient Boosting 94.84%, Random Forest 80.61%, Neural Network 64.48%, and News AI 22.57%, against a 61.29% buy-and-hold SPY benchmark. Combined AI achieved the highest return and the lowest maximum drawdown among the six evaluated models, at 16.40%, while News AI had the highest maximum drawdown at 28.37%. The benchmark reports return only, so it is not part of the drawdown comparison. Only Price AI and Combined AI reached the $20,000 target, which represents doubling the starting capital, and neither model reached 100% return in two separate folds.
 
-These results show that combining different types of market signals can improve simulated returns. Price AI and Combined AI beat the benchmark, as did the tree baselines and the neural network, while News AI did not. They do not show that the neural network is the strongest approach. Returns and risk largely moved together in this run, so the ranking should not be read as proof that one model is safer than another. The project demonstrates how automated strategies can be compared under controlled, recorded conditions. A small amount of generative AI was used to assist with coding; every number reported here comes from the simulator's recorded output.
+These results suggest that combining different types of market signals can improve simulated returns under the tested conditions. Price AI and Combined AI beat the benchmark, as did the tree baselines and the neural network, while News AI did not. They do not show that the neural network is the strongest approach. Returns and risk largely moved together in this run, so the ranking should not be read as proof that one model is safer than another. The project demonstrates how automated strategies can be compared under controlled, recorded conditions. A small amount of generative AI was used to assist with coding; every number reported here comes from the simulator's recorded output.
 
 Bibliography:
 
 Aroussi, R. (n.d.). yfinance [Computer software]. GitHub. https://github.com/ranaroussi/yfinance
 
-Bailey, D. H., Borwein, J. M., López de Prado, M., & Zhu, Q. J. (2017). The probability of backtest overfitting. The Journal of Computational Finance, 20(4), 39–69. https://doi.org/10.21314/JCF.2016.322
+Bailey, D. H., Borwein, J. M., López de Prado, M., & Zhu, Q. J. (2017). The probability of backtest overfitting. *The Journal of Computational Finance*, 20(4), 39–69. https://doi.org/10.21314/JCF.2016.322
 
-Codebuff. (2026). Buffy, AI coding assistant [Generative AI tool]. https://codebuff.com
+Codebuff. (2026). Buffy, AI coding assistant [Generative AI tool]. Retrieved December 3, 2026, from https://codebuff.com
 
-López de Prado, M. (2018). Advances in financial machine learning. John Wiley & Sons.
+López de Prado, M. (2018). *Advances in financial machine learning*. John Wiley & Sons.
 
 scikit-learn developers. (n.d.). MLPRegressor. https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPRegressor.html
 
 SQLite. (n.d.). Write-ahead logging. https://www.sqlite.org/wal.html
 
-White, H. (2000). A reality check for data snooping. Econometrica, 68(5), 1097–1126. https://doi.org/10.1111/1468-0262.00152
+White, H. (2000). A reality check for data snooping. *Econometrica*, 68(5), 1097–1126. https://doi.org/10.1111/1468-0262.00152
 
 Yahoo Finance. (n.d.). Historical data. https://finance.yahoo.com/
