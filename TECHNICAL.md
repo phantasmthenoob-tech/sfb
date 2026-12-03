@@ -14,8 +14,8 @@ Finance data (or deterministic sample data when Yahoo is unavailable).
 > This is a demo, not investment advice. The manual order endpoint is
 > unauthenticated, so do not expose a deployment as a real trading service.
 
-For a fictionalized, day-by-day account of the design, build and debugging
-process, see the [build journal](docs/BUILD_JOURNAL.md).
+For a dated, day-by-day account of the design, build and debugging process
+from 11/09/26 to 12/02/26, see the [build journal](docs/BUILD_JOURNAL.md).
 
 ---
 
