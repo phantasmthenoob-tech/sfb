@@ -64,7 +64,7 @@ The performance of the models will be compared using tables, graphs, and calcula
 - Win Rate: the percentage of completed trades that were profitable.
 - Trade Count: how frequently each model places trades.
 - Forecast Accuracy: how often each agent's predicted market direction matches the actual outcome.
-- Rank Information Coefficient (Rank IC): how well the neural network's predictions rank future stock performance, measured by the live model validation.
+- Rank Information Coefficient (Rank IC): how well the neural network's predictions rank future stock performance, measured from the model's validation results in the live Models view, not from the walk-forward experiment.
 - Top-10 Excess Return: the performance of the highest-ranked stocks against a market reference.
 
 The results are displayed through portfolio equity curves, performance tables, and comparison graphs. Neural AI's training and validation results are also recorded to determine whether its predictions are useful on data it has not previously seen.
@@ -81,7 +81,7 @@ The simulator was built using Python, FastAPI, React, and SQLite. Four live agen
 
 The walk-forward experiment evaluated every model out of sample from November 15, 2021 through November 13, 2026. Trades were executed at the following trading day's opening price, with 5 basis points per side in transaction costs. No real money was used.
 
-The experiment tracked results for all six models. Combined AI returned 133.46%, Price AI 101.45%, Gradient Boosting 94.84%, Random Forest 80.61%, Neural Network 64.48%, and News AI 22.57%, against a 61.29% buy-and-hold SPY benchmark. Combined AI achieved the highest return and the lowest maximum drawdown among the six evaluated models, at 16.40%, while News AI had the highest maximum drawdown at 28.37%. The benchmark reports return only, so it is not part of the drawdown comparison. Only Price AI and Combined AI reached the $20,000 target, which represents doubling the starting capital, and neither model reached 100% return in two separate folds.
+The experiment tracked results for all six models. Combined AI returned 133.46%, Price AI 101.45%, Gradient Boosting 94.84%, Random Forest 80.61%, Neural Network 64.48%, and News AI 22.57%, against a 61.29% buy-and-hold SPY benchmark. Combined AI achieved the highest return and the lowest maximum drawdown among the six evaluated models, at 16.40%, while News AI had the highest maximum drawdown at 28.37%. The benchmark reports return only, so it is not part of the drawdown comparison. Only Price AI and Combined AI reached the $20,000 target overall, which represents doubling the starting capital. However, neither model achieved a 100% return in two of the five individual folds.
 
 These results suggest that combining different types of market signals can improve simulated returns under the tested conditions. Price AI and Combined AI beat the benchmark, as did the tree baselines and the neural network, while News AI did not. They do not show that the neural network is the strongest approach. Returns and risk largely moved together in this run, so the ranking should not be read as proof that one model is safer than another. The project demonstrates how automated strategies can be compared under controlled, recorded conditions. A small amount of generative AI was used to assist with coding; every number reported here comes from the simulator's recorded output.
 
@@ -91,7 +91,7 @@ Aroussi, R. (n.d.). yfinance [Computer software]. GitHub. https://github.com/ran
 
 Bailey, D. H., Borwein, J. M., López de Prado, M., & Zhu, Q. J. (2017). The probability of backtest overfitting. *The Journal of Computational Finance*, 20(4), 39–69. https://doi.org/10.21314/JCF.2016.322
 
-Codebuff. (2026). Buffy, AI coding assistant [Generative AI tool]. Retrieved December 3, 2026, from https://codebuff.com
+Codebuff. (2026). Buffy, AI coding assistant [Generative AI tool]. https://codebuff.com
 
 López de Prado, M. (2018). *Advances in financial machine learning*. John Wiley & Sons.
 
