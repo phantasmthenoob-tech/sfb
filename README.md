@@ -205,7 +205,7 @@ Configuration is all environment variables: data source and history depth, repla
 
 `render.yaml` describes the two pieces: a FastAPI web service rooted at the backend with a health check, and a static site that builds the React app and publishes the bundle with the backend address baked in at build time.
 
-The backend runs at `https://sfb-sojq.onrender.com`. The dashboard is built for `https://stockmarketpredictionthing.lovestoblog.com`. If you build the frontend without any configuration it still points at the deployed API, so a plain static build works on an ordinary web host too.
+The backend runs at `https://sfb-ks8z.onrender.com`. The dashboard is built for `https://stockmarketpredictionthing.lovestoblog.com`. If you build the frontend without any configuration it still points at the deployed API, so a plain static build works on an ordinary web host too.
 
 There's a GitHub Actions workflow that fires the deploy hooks on a push to `main`, and a keepalive workflow plus the backend's own self-ping to make free-tier sleeping less likely. None of that makes it production infrastructure. The database is one SQLite file and the simulation is one process, which is the right size for what this is.
 

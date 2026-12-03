@@ -25,4 +25,4 @@ jobs:
             --retry-delay 10 \
             --retry-all-errors \
             --max-time 90 \
-            https://sfbackend-9nsb.onrender.com/api/health > /dev/null
+            https://sfb-ks8z.onrender.com/api/health > /dev/null
