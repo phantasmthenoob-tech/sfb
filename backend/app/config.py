@@ -111,11 +111,16 @@ class Settings:
     fee_bps: float = 5.0  # 5 bps = 0.05% of notional, per side
     borrow_rate_annual: float = 0.08  # 8% annualised borrow fee on short market value
 
-    # Risk limits (fractions of current portfolio equity).
-    max_position_pct: float = 0.25
+    # Risk limits (fractions of current portfolio equity). The default profile is
+    # aggressive: a long can use all available cash in one name, while short
+    # exposure stays capped. Set RISK_PROFILE=standard for the older 25% caps.
+    risk_profile: str = field(
+        default_factory=lambda: os.environ.get("RISK_PROFILE", "aggressive").lower()
+    )
+    max_position_pct: float = 1.0
     max_short_position_pct: float = 0.20
     max_total_short_pct: float = 0.50
-    max_order_notional_pct: float = 0.25
+    max_order_notional_pct: float = 1.0
 
     # Market data. "yahoo" downloads real daily bars from Yahoo Finance and
     # caches them; "synthetic" generates deterministic sample bars (tests).
@@ -148,6 +153,11 @@ class Settings:
     )
     live_decision_seconds: float = field(
         default_factory=lambda: _env_float("LIVE_DECISION_SECONDS", 300.0)
+    )
+    # Live mode re-checks itself daily: stay running, refresh daily bars, poll
+    # quotes and run decisions immediately.
+    live_reload_seconds: float = field(
+        default_factory=lambda: _env_float("LIVE_RELOAD_SECONDS", 86400.0)
     )
     autostart: bool = field(
         default_factory=lambda: os.environ.get("SIM_AUTOSTART", "1").lower()
@@ -192,8 +202,10 @@ class Settings:
             "replay_sessions": self.replay_sessions,
             "bars_per_session": self.bars_per_session,
             "default_mode": self.default_mode,
+            "risk_profile": self.risk_profile,
             "live_poll_seconds": self.live_poll_seconds,
             "live_decision_seconds": self.live_decision_seconds,
+            "live_reload_seconds": self.live_reload_seconds,
             "self_keepalive_seconds": self.self_keepalive_seconds,
             "ml_autotrain": self.ml_autotrain,
             "ml_retrain_bars": self.ml_retrain_bars,

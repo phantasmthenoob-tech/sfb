@@ -3,8 +3,9 @@
 The experiment deliberately differs from the live simulation in one way: it
 uses a single, identical cross-sectional trading rule for every model. Each
 model only supplies a daily score; scores are converted to a percentile rank
-across the stock universe, and the same top-ten / 5 bps-per-side rule is
-applied to all six models.
+across the stock universe, and the same rule is applied to all six models:
+entries at or above the 82nd percentile, exits below the 50th percentile, at
+most ten positions at 10% of equity each, next-open fills and 5 bps per side.
 
 Walk-forward protocol
 ---------------------
@@ -650,7 +651,7 @@ def simulate_ranked(
     start_offset: int,
     fee_rate: float = FEE_RATE,
 ) -> dict:
-    """Run the identical top-ten rule on one model's percentile scores."""
+    """Run the identical 82nd-percentile entry rule on one model's percentile scores."""
     cash = START_CAPITAL
     positions: dict[str, int] = {}
     pending: list[tuple[str, str, int]] = []
@@ -948,7 +949,12 @@ def run_experiment(
             "exit_percentile": EXIT_PERCENTILE,
             "ml_target": "RF/GB raw five-session return; neural network cross-sectional return rank",
             "ml_features": "RF/GB 11 compact features; neural network 26 features",
-            "rule": f"Long-only, top-{MAX_POSITIONS} percentile ranks, next-open fills; identical for every model.",
+            "rule": (
+                f"Long-only; entries at or above the {ENTRY_PERCENTILE:.0%} percentile, "
+                f"exits below the {EXIT_PERCENTILE:.0%} percentile, at most {MAX_POSITIONS} "
+                f"positions at {TARGET_POSITION_PCT:.0%} of equity each, next-open fills, "
+                "5 bps per side; identical for every model."
+            ),
         },
         "versions": {
             "python": __import__("sys").version.split()[0],

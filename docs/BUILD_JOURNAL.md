@@ -11,9 +11,11 @@ because I wanted to know whether my backtests were lying to me, and because
 "trust me, it backtests well" is not a thing you can hand to anyone.
 
 Thanksgiving break was 11/23/26 to 11/29/26. I did nothing that week, on
-purpose. The empty days below are the point, not an accident. The last entry is
-12/02/26, the day before the fair. There is nothing after that, because after
-that it's the fair, not the log.
+purpose. The empty days below are the point, not an accident. The last entry
+before the fair is 12/02/26. I picked the log back up on 12/27/26 for the
+post-fair deployment fixes, the risk changes and the start-screen design.
+
+![Four AI agents racing along equity curves](design/hero-illustration.png)
 
 ## Timeline at a glance
 
@@ -37,6 +39,7 @@ that it's the fair, not the log.
 | 11/30/26 | Docs and clean-room check | Three missing settings |
 | 12/01/26 | Numbers and write-up | Rewriting the abstract four times |
 | 12/02/26 | Freeze | The last bug was a wording bug |
+| 12/27/26 | Post-fair fixes and design | Always-on live, aggressive risk, Figma start screen |
 
 ## Day 1 — 11/09/26 (Monday)
 
@@ -57,6 +60,9 @@ At 11:40 I had a wireframe of the leaderboard that I still mostly like: rank,
 agent, return, equity, trades, drawdown, cash, positions. The rest of the
 dashboard was too much. I kept it anyway, because deleting it felt like giving
 up before I started.
+
+The start-screen design I rebuilt later from this wireframe is in
+`docs/design/`; the desktop and mobile previews are in the 12/27 entry below.
 
 No code. I went to bed at 1:10.
 
@@ -173,9 +179,9 @@ Six commits on a Saturday tells you how the day went.
 
 The morning was the walk-forward experiment. Ten years of daily bars, five
 expanding-window folds, a five-session label horizon, and a purge so that no
-training label ends inside the validation window. Identical top-10 percentile
-rule for every model, ten positions at 10% each, next-open fills, 5 bps per
-side. 2,514 sessions, 316,738 feature rows, 645,952 simulated headlines. One
+training label ends inside the validation window. Identical entry rule for every
+model: at or above the 82nd percentile, exit below the 50th, ten positions at
+10% each, next-open fills, 5 bps per side. 2,514 sessions, 316,738 feature rows, 645,952 simulated headlines. One
 pass takes about 30 seconds, which is the best thing I can say about it.
 
 My first version leaked. I computed features on the same pass as the labels and
@@ -415,8 +421,8 @@ I started at 8 p.m. and closed the laptop at 11.
 
 Re-ran the numbers and wrote the results section. The live leaderboard and the
 walk-forward experiment don't agree, and they shouldn't: the live agents size
-two or three names at 13–16%, and the experiment uses a top-10 percentile rule
-with ten names at 10%. Different portfolios, different returns. I wrote that
+two or three names at 13–16%, and the experiment uses an 82nd-percentile entry
+rule with ten names at 10%. Different portfolios, different returns. I wrote that
 down instead of averaging the two into something that looks better.
 
 The caveats section is longer than the results section. Simulated headlines
@@ -448,6 +454,79 @@ cost model with spread and impact, two full walk-forward passes so I could
 measure run-to-run variance, and a replay that starts from a fixed date so
 everyone sees the same window. Not this week.
 
+## After the fair — 12/27/26 (Sunday)
+
+The fair is over and I finally went back into the repo. Two things happened
+after the freeze: the deployment moved to a new backend URL, and I wanted the
+starting screen to look like the thing I described in my head on day one.
+
+The backend URL move was small on paper: one constant in the frontend client,
+two values in `.env.example`, the keep-alive workflow, and the README. The new
+Render service accepted the deploy hook and still did not answer `/api/health`.
+DNS resolved, requests timed out after 100 seconds. I could not see the build
+log from where I was, so I stopped poking at it and wrote down what to check in
+the Render dashboard. That is still open.
+
+Then the cleanup. I had written a second technical overview that repeated most
+of `TECHNICAL.md` and linked to nothing, so I merged the useful parts into
+`TECHNICAL.md` and deleted the duplicate. I also fixed the stale wording that
+had been bothering me since the numbers rewrite: the experiment is an
+82nd-percentile entry rule with a ten-name cap, not "top-10 percentile", and
+Price AI uses closing prices only, not volume. The rule string in
+`results.json` needed the same fix. Old simulations and old results did not
+change; only the text did.
+
+Then I made the live agents riskier, on purpose. The old live agents held two
+or three small long positions and sat in cash most of the time. That is safe
+and boring, and it is why the live leaderboard looked like a cash-drag
+contest. The aggressive profile lowers the entry thresholds, lets each agent
+hold four or five names, raises position sizes, and turns short selling on.
+A single long name can now use all available cash; shorts keep the 20% per
+name and 50% total caps. The offline experiment stays long-only under its
+shared rule, so the report numbers do not move. The trade is simple: bigger
+possible wins, bigger possible losses. A 100 to 500 percent week is possible
+on paper with concentration and shorting, and so is losing most of the
+account. I did not write a guarantee I cannot keep.
+
+Live mode is now always on in the Render blueprint: `SIM_MODE=live`,
+`SIM_AUTOSTART=1`, `RISK_PROFILE=aggressive`. It also reloads itself once a
+day with `LIVE_RELOAD_SECONDS=86400`. The daily reload turns the clock back to
+running, refreshes completed daily sessions, resets the poll and decision
+timers, and immediately checks prices and runs decisions so the agents can
+buy, sell, short or cover. If the free instance is asleep, none of that runs
+until traffic wakes it, so I am not calling it guaranteed uptime yet.
+
+The test suite is 73 passing tests now. I rebuilt the backend deployment zip
+after the changes, and I left the frontend zip alone because the frontend did
+not change.
+
+I also tested the aggressive rules in one-month bursts across the cached
+five-year window (2021-11-15 to 2026-11-13, 61 calendar months). Each burst
+starts at $10,000, uses the aggressive thresholds, sizing, shorting, 5 bps
+fees and 8% borrow, and liquidates at the last close. Price AI won 59% of
+months with an average of +0.50% and a best month of +19.18%. Neural AI won
+49% with an average of +0.46% and a best month of +12.58%. News AI was about
+flat (+0.06% average). Combined AI lost on average (-1.26%) and had the worst
+run, down 57.72% if the monthly results were compounded. No agent had a
+single month reach +100%, let alone +500%. The worst month was Price AI at
+-17.61%. The script is `backend/tools/aggressive_bursts.py` and the full
+month-by-month output is in `artifacts/experiments/aggressive-bursts.json`.
+
+The last thing was the starting screen. On day one I started in Figma and drew
+a leaderboard that tried to show everything. For the handoff I wanted a clean
+first screen: the question, the four agents, and two buttons. I built it as an
+SVG with named layers and an embedded hero image so it can be dragged straight
+into Figma and edited. The desktop and mobile frames are in `docs/design/`,
+with upload steps in `docs/design/README.md`.
+
+![Desktop start screen](design/start-screen-desktop.png)
+
+![Mobile start screen](design/start-screen-mobile.png)
+
+I did not view the SVGs inside Figma itself, because I do not have the Figma
+window in this workspace. The PNG previews were rendered from the SVGs and
+checked; the real import still needs a look in Figma.
+
 ---
 
 ## Appendix: what actually shipped
@@ -455,11 +534,18 @@ everyone sees the same window. Not this week.
 - Replay and live simulation, one daily bar at a time, with a cursor that
   bounds every decision read.
 - Four agents: Price AI, News AI, Combined AI, Neural AI, plus a manual
-  account that can short.
+  account. The live agents use an aggressive profile that can buy, sell and
+  short; the offline experiment stays long-only.
 - 120 stocks, 8 benchmark ETFs, 13 sectors, 8 exposure tags. ETFs are
   benchmark-only.
 - $10,000 per account, 5 bps per side, 8% annual borrow on shorts, position
-  and order limits checked before the fill.
+  and order limits checked before the fill. The aggressive live profile allows
+  one long name up to 100% of equity; shorts stay capped at 20% per name and
+  50% total.
+- Live mode starts on and checks itself daily: reload completed bars, poll
+  quotes and run decisions.
+- Start-screen design handoff in `docs/design/` with desktop and mobile SVG
+  frames for Figma.
 - Five-session forecasts with direction, confidence, and a scorecard that
   grades them after the horizon passes.
 - A walk-forward experiment over ten years, five folds, with purged labels and
@@ -472,7 +558,7 @@ everyone sees the same window. Not this week.
   reconnect, and a REST fallback.
 - Tests for accounting identities, next-open fills, clock gating, pause and
   reset, replay windows, provider fallbacks, API contracts, forecast
-  settlement, and the purge.
+  settlement, and the purge. The suite is 73 tests in 13 files.
 
 The numbers from the experiment:
 

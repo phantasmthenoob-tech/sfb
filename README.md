@@ -84,7 +84,7 @@ The engine is the bit that has to be dull and correct.
 
 Orders are market orders, filled at the next available price and never at the price that produced the signal. Every fill pays a per-side cost, and open shorts accrue a borrow charge at each new session. There are caps on how much goes into one name, how much short exposure a portfolio can carry and how large a single order can be, and they're checked before the fill rather than discovered afterwards.
 
-The AI agents are long-only. The manual account can short, because the point of the manual account is to exercise the full order vocabulary.
+The live AI agents use an aggressive risk profile: they can short weak names, hold larger positions and hold more names. Set `RISK_PROFILE=standard` to keep them long-only with small positions. The offline experiment stays long-only under its shared rule. The manual account can always short.
 
 Positions are stored signed, so a short reduces equity instead of showing up as an asset, and the cash from opening one is offset by a liability. Orders move through pending, filled, rejected or cancelled, and rejections keep their reason. Equity snapshots are written as the clock advances, which is what makes drawdown and the equity curve possible at all.
 
@@ -226,7 +226,7 @@ There's a GitHub Actions workflow that fires the deploy hooks on a push to `main
 
 ## Further reading
 
-- [TECHNICAL.md](TECHNICAL.md) for modules, schema, endpoints, config and internals.
+- [TECHNICAL.md](TECHNICAL.md) — the single technical reference: architecture, modules, schema, endpoints, config, live agents, neural model, experiment results, known bugs and roadmap.
 - [METHODOLOGY.md](METHODOLOGY.md) for the evaluation design and its statistical caveats.
 - [docs/API.md](docs/API.md) for the REST and WebSocket surface.
 - [docs/BUILD_JOURNAL.md](docs/BUILD_JOURNAL.md) for the decision log, including the dead ends.

@@ -16,6 +16,44 @@ from ..trading.portfolio import PortfolioState
 from .features import expected_move_pct
 
 
+# Higher-risk live settings. The offline experiment keeps its own identical
+# long-only rule; these values apply only to the live competition agents.
+AGGRESSIVE_STRATEGIES: dict[str, dict[str, object]] = {
+    "price": {
+        "entry_threshold": 0.30,
+        "exit_threshold": -0.05,
+        "max_entries": 4,
+        "target_position_pct": 0.25,
+        "target_short_pct": 0.20,
+        "allow_short": True,
+    },
+    "news": {
+        "entry_threshold": 0.25,
+        "exit_threshold": -0.05,
+        "max_entries": 4,
+        "target_position_pct": 0.25,
+        "target_short_pct": 0.20,
+        "allow_short": True,
+    },
+    "combined": {
+        "entry_threshold": 0.30,
+        "exit_threshold": -0.05,
+        "max_entries": 5,
+        "target_position_pct": 0.20,
+        "target_short_pct": 0.15,
+        "allow_short": True,
+    },
+    "neural": {
+        "entry_threshold": 0.30,
+        "exit_threshold": -0.20,
+        "max_entries": 5,
+        "target_position_pct": 0.20,
+        "target_short_pct": 0.15,
+        "allow_short": True,
+    },
+}
+
+
 @dataclass(frozen=True)
 class MarketContext:
     """A read-only slice of the replay, cut at the current simulated bar."""
@@ -76,6 +114,9 @@ class BaseAgent(ABC):
             inherited = getattr(type(self), name, None)
             if inherited is not None:
                 setattr(self, name, inherited)
+        if str(getattr(self.settings, "risk_profile", "standard")).lower() == "aggressive":
+            for key, value in AGGRESSIVE_STRATEGIES.get(self.model_type, {}).items():
+                setattr(self, key, value)
 
     # -------------------------------------------------------------- strategy
     @abstractmethod

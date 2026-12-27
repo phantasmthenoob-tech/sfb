@@ -48,6 +48,11 @@ from 11/09/26 to 12/02/26, see the [build journal](docs/BUILD_JOURNAL.md).
 16. [Troubleshooting](#16-troubleshooting)
 17. [Deliberate limitations](#17-deliberate-limitations)
 18. [Glossary](#18-glossary)
+19. [System map and boot sequence](#19-system-map-and-boot-sequence)
+20. [Live agent limits and neural model](#20-live-agent-limits-and-neural-model)
+21. [Walk-forward experiment results](#21-walk-forward-experiment-results)
+22. [Known bugs and weak points](#22-known-bugs-and-weak-points)
+23. [Improvement roadmap](#23-improvement-roadmap)
 
 ---
 
@@ -165,7 +170,7 @@ cd backend
 python -m pytest -q
 ```
 
-At the time of writing this is **69 passing tests**.
+At the time of writing this is **73 tests across 13 files**.
 
 ---
 
@@ -596,19 +601,25 @@ debugging have room; the scoring windows above are the actual limits. The
 Forecasts tab shows these lookbacks above the calls, and
 `overview.forecast_meta` exposes the same values to API clients.
 
-### The three strategies
+### The four live strategies
 
-| Agent | Signal | Entry threshold | Exit threshold | Max entries | Long target | Short target |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Price AI** | 60% SMA5/SMA20 trend + 40% 10-bar momentum | 0.45 | -0.05 | 2 | 16% of equity | long-only |
-| **News AI** | Five-bar sentiment ×1.5, discounted when it fights the price trend | 0.35 | -0.05 | 2 | 16% of equity | long-only |
-| **Combined AI** | 90% price score + 10% news component | 0.45 | -0.05 | 3 | 13% of equity | long-only |
+| Agent | Signal | Entry | Exit | Max entries | Standard target | Aggressive target | Short |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Price AI** | 60% SMA5/SMA20 trend + 40% 10-bar momentum | 0.30 | -0.05 | 4 | 16% of equity | 25% long / 20% short | Yes |
+| **News AI** | Five-bar sentiment ×1.5, discounted when it fights the price trend | 0.25 | -0.05 | 4 | 16% of equity | 25% long / 20% short | Yes |
+| **Combined AI** | 90% price score + 10% news component | 0.30 | -0.05 | 5 | 13% of equity | 20% long / 15% short | Yes |
+| **Neural AI** | Trained MLP cross-sectional percentile | 0.30 | -0.20 | 5 | 10% of equity | 20% long / 15% short | Yes |
 
-The agents are long-only by default. Their earlier short side lost money in
-choppy and rising tapes because a weak technical score is not a reliable
-short thesis; removing it keeps the same signal logic but stops the bleed from
-frequent counter-trend shorts. `BaseAgent.allow_short` can re-enable shorts if a
-future strategy earns them.
+The defaults above use `RISK_PROFILE=aggressive`. Set `RISK_PROFILE=standard` for
+the older long-only settings: Price and News enter at 0.45/0.35 with 16% and two
+names, Combined enters at 0.45 with 13% and three names, and Neural enters at
+0.64 (82nd percentile), exits at 0.00 (50th percentile), and holds ten names at
+10%. The aggressive profile lowers entry thresholds, raises position sizes and
+name counts, allows short selling in all four agents, and lets a long position
+use all available cash in one name. Shorts keep the 20% single-name and 50%
+total exposure caps. The earlier live short side lost money in choppy and rising
+tapes; the aggressive profile reintroduces short risk on purpose. The offline
+experiment always stays long-only under its own shared rule.
 
 News scores now use price as a confirmation filter: if sentiment and the
 20-day trend disagree, the news component is cut to 25% of its raw value; if
@@ -762,14 +773,14 @@ All checks use the fill price and current portfolio equity:
 - BUY:
   - No existing short in the ticker.
   - Cash must cover notional plus fee.
-  - Order notional cannot exceed **25% of equity**.
-  - Resulting long market value cannot exceed **25% of equity**.
+  - Order notional cannot exceed `max_order_notional_pct` (100% of equity in the aggressive default; 25% in the standard profile).
+  - Resulting long market value cannot exceed `max_position_pct` (100% aggressive; 25% standard).
 - SELL:
   - Must have a long position.
   - Cannot sell more than the long quantity.
 - SHORT:
   - No existing long in the ticker.
-  - Order notional cannot exceed **25% of equity**.
+  - Order notional cannot exceed `max_order_notional_pct` (100% aggressive; 25% standard).
   - Resulting short market value cannot exceed **20% of equity**.
   - Total short exposure across the portfolio cannot exceed **50% of equity**.
 - COVER:
@@ -1388,8 +1399,8 @@ uses WAL mode and foreign keys.
 
 | Table | Columns and purpose |
 | --- | --- |
-| `agents` | `id`, `name`, `model_type`, `description`, `created_at`. Three seeded strategies. |
-| `portfolios` | `id`, `agent_id`, `name`, `kind` (`agent`/`manual`), `starting_balance`, `cash`, `borrow_fees`, `created_at`. Four seeded accounts. |
+| `agents` | `id`, `name`, `model_type`, `description`, `created_at`. Four seeded strategies. |
+| `portfolios` | `id`, `agent_id`, `name`, `kind` (`agent`/`manual`), `starting_balance`, `cash`, `borrow_fees`, `created_at`. Five seeded accounts. |
 | `positions` | `id`, `portfolio_id`, `ticker`, `quantity` (signed), `average_entry`, `realized_pnl`, `borrow_fees`; unique per portfolio/ticker. |
 | `orders` | `id`, `portfolio_id`, `ticker`, `side`, `quantity`, `status`, `reason`, `source`, `submitted_at`, `sim_time`, `fill_price`, `filled_at`, `fees`. |
 | `trades` | `id`, `order_id`, `portfolio_id`, `ticker`, `side`, `quantity`, `price`, `fees`, `realized_pnl`, `sim_time`. Immutable fills. |
@@ -1491,12 +1502,14 @@ while their action is in flight.
 | --- | --- | --- |
 | `CORS_ORIGINS` | `*` | Comma-separated exact allowed browser origins, with scheme and no trailing slash. Use `*` only for a demo. |
 | `SIM_AUTOSTART` | `1` | `0`/`false`/`no` boots paused. |
-| `SIM_MODE` | `replay` | Initial mode: `replay` or `live`. |
+| `SIM_MODE` | `replay` | Initial mode: `replay` or `live`. The Render blueprint sets `live`. |
+| `RISK_PROFILE` | `aggressive` | `aggressive` allows larger positions, more names and short selling; `standard` restores the older long-only, small-position settings. |
 | `MARKET_DATA_SOURCE` | `yahoo` | `yahoo` for real daily bars; `synthetic` for deterministic offline data. |
 | `MARKET_DATA_REFRESH_HOURS` | `24` | Minimum age before appending newly completed sessions. |
 | `MARKET_HISTORY_RANGE` | `5y` | Yahoo chart range: `6mo`, `1y`, `2y`, `5y`, `10y`. Changing it rebuilds the cache. |
 | `LIVE_POLL_SECONDS` | `60` | Live quote poll interval. |
 | `LIVE_DECISION_SECONDS` | `300` | Agent re-evaluation interval in live mode. |
+| `LIVE_RELOAD_SECONDS` | `86400` | Daily live self-check: force the clock on, refresh daily bars, poll quotes and run decisions. |
 | `DB_PATH` | `backend/data/simulation.db` | SQLite file path. |
 | `MODEL_DIR` | `backend/data/models` | Directory for the atomic `neural_network.pkl` artifact. Use a persistent disk in production. |
 | `ML_AUTOTRAIN` | `1` | Train Neural AI automatically once the cursor has enough history. |
@@ -1525,10 +1538,11 @@ changing them requires a rebuild and redeploy.
 | Benchmarks | SPY, QQQ, IWM, DIA, EFA, EEM, GLD, TLT (not traded by agents) |
 | Transaction fee | 5 bps per side |
 | Short borrow | 8% annualized |
-| Max long position | 25% of equity |
+| Max long position | 100% of equity (aggressive); 25% (standard) |
 | Max short position | 20% of equity |
 | Max total short exposure | 50% of equity |
-| Max order notional | 25% of equity |
+| Max order notional | 100% of equity (aggressive); 25% (standard) |
+| Live risk profile | `aggressive` by default; set `RISK_PROFILE=standard` for long-only small positions |
 | Speeds | 1×, 5×, 10×, 30× |
 | Replay bar interval | 1 second at 1× |
 | Default replay speed | 5× |
@@ -1670,7 +1684,7 @@ Test files cover:
 | `test_yahoo_http.py` | Retryable statuses, backoff, `Retry-After` and attempt limits. |
 | `test_experiment.py` | Walk-forward fold construction, label purging, percentile scoring, deterministic trading and risk metrics. |
 
-Current status: **66 passed**.
+Current status: **73 tests in 13 files**.
 
 ### Strategy research
 
@@ -1724,6 +1738,28 @@ training row is purged when its five-session label would finish inside the
 validation period, so features and labels cannot leak the validation future.
 Features are computed only from bars, volume and headlines at or before the
 scoring close.
+
+### Aggressive one-month burst test
+
+`backend/tools/aggressive_bursts.py` tests the aggressive live rules in
+independent one-month bursts over the cached five-year window. It reads the
+SQLite market database (no download needed), resets the account to $10,000 each
+calendar month, applies the aggressive thresholds, sizing, shorting, 5 bps
+fees and 8% borrow, and liquidates at the last close. Neural AI is retrained
+walk-forward every 60 sessions after 120 sessions. Output goes to
+`artifacts/experiments/aggressive-bursts.json`.
+
+```bash
+cd backend
+python -m tools.aggressive_bursts --db data/simulation.db \
+  --output ../artifacts/experiments/aggressive-bursts.json
+```
+
+Latest result: 61 calendar months. Price AI won 59.0% of months (average
++0.50%, best +19.18%, worst -17.61%, compounded +17.98%). News AI won 49.2%
+(average +0.06%, compounded -4.79%). Combined AI won 36.1% (average -1.26%,
+compounded -57.72%). Neural AI won 49.2% (average +0.46%, compounded +23.04%).
+No agent had a month at or above +100%.
 
 Latest run (after costs):
 
@@ -1863,3 +1899,346 @@ on that disk.
 | **Live** | Real-quote simulation during the US session. |
 | **Forming bar** | Today's still-changing live OHLCV bar. |
 | **Basis point (bp)** | 1/100th of a percent; 5 bps = 0.05%. |
+| **Risk profile** | `aggressive` (default) or `standard` live-agent risk settings. The offline experiment does not use this switch. |
+| **Live reload** | Daily live-mode self-check that forces the clock on, refreshes data, polls quotes and runs decisions. |
+
+---
+
+## 19. System map and boot sequence
+
+### System map
+
+```text
+backend/
+  app/
+    main.py                 FastAPI app, CORS, websocket, lifespan
+    config.py               Settings dataclass and env parsing
+    api/                    REST endpoints
+      agents.py             /api/agents
+      market.py             /api/market
+      models.py             /api/models
+      orders.py             /api/orders, /api/trades, /api/predictions
+      portfolios.py         /api/leaderboard, /api/portfolios
+      simulation.py         /api/simulation
+    services/
+      simulation_clock.py   Replay clock, live clock, forecasts, snapshots
+      event_manager.py      In-process pub/sub for websocket clients
+      replay_ranges.py      Named replay windows (1W ... All)
+    market/
+      yahoo_provider.py     Daily bars from Yahoo Finance
+      yahoo_http.py         Small HTTP client with retries
+      news_provider.py      Deterministic synthetic headlines
+      data_provider.py      Session calendar, index levels
+      data_processor.py     Alignment and clamping helpers
+      universe.py           Ticker profiles, sectors, stock/ETF flags
+      live_provider.py      Live quotes during the US session
+    ai/
+      base_agent.py         Signal and order-intent interface, risk profiles
+      price_agent.py        Price AI
+      news_agent.py         News AI
+      combined_agent.py     Combined AI
+      neural_agent.py       Neural AI
+      features.py           Technical score, expected move, sentiment
+      live_features.py      26 point-in-time features for the neural model
+      model_registry.py     Training, persistence, scoring, validation metrics
+      predictions.py        Direction and confidence helpers
+    competition/
+      manager.py            Builds one market context, runs all agents
+      leaderboard.py        Portfolio views and ranking
+      metrics.py            Return, drawdown, win rate, trade stats
+      correlations.py       Pairwise return correlation
+      sectors.py            Sector aggregation
+    trading/
+      order_manager.py      Submit orders, fill at next open
+      exchange.py           Fill logic, cash and position mutation
+      risk_limits.py        Order validation
+      portfolio.py          PortfolioState and holdings
+      accounting.py         Fees, borrow fees, rounding
+    database/
+      database.py           Schema, WAL, migrations
+      repositories.py       All SQL
+  tools/
+    experiment.py           Walk-forward experiment
+    backtest.py             Single-model replay helper
+    train_price_news.py     Rule-agent calibration helper
+frontend/
+  src/
+    App.tsx                 Tabs and layout
+    components/             Overview, Trading, Models, Forecasts, Leaderboard,
+                            Markets, Activity, PriceChart, SectorPerformance
+    hooks/useMarketStream.ts  WebSocket with reconnect
+    api/client.ts           API base URL and fetch helpers
+```
+
+The backend is one process. The simulation loop, HTTP handlers and the websocket
+share one SQLite connection guarded by a re-entrant lock.
+
+The project has two separate evaluation paths. Keep them apart:
+
+| Path | Who runs it | Trading rule | Where the numbers live |
+| --- | --- | --- | --- |
+| Live simulator | Dashboard and API, four AI agents plus one manual account | Each agent uses its own risk-profile thresholds and position limits; aggressive allows short selling | SQLite database, `portfolio_snapshots`, `trades`, `predictions` |
+| Walk-forward experiment | `backend/tools/experiment.py`, offline | One shared long-only cross-sectional percentile rule for six models | `artifacts/experiments/results.json` |
+
+The report and the abstract use the experiment. The dashboard leaderboard uses
+the live simulator. The two do not agree, because the rules differ.
+
+### Boot sequence
+
+1. `Settings` reads environment variables. Paths are resolved to a writable
+   directory if the configured one is bad.
+2. `Database` opens SQLite, sets `journal_mode=WAL`, `synchronous=NORMAL`, and
+   `foreign_keys=ON`, then creates or migrates the schema.
+3. `Repository.seed_accounts` creates the four agents and their portfolios if
+   they are missing. It also creates the manual portfolio and updates agent
+   descriptions.
+4. `SimulationEngine.initialize` loads market data. If the cache matches the
+   requested range, it appends only new sessions. If the cache is missing or the
+   range changed, it replaces the dataset.
+5. Bars are written to `market_data`, and synthetic headlines are written to
+   `news`, one to three items per ticker per session plus one market-wide item.
+6. The engine restores or creates the `simulation_runs` row (cursor, speed,
+   status, range). In live mode it always forces the status to `running`.
+7. `run_loop` starts as an asyncio task.
+8. `ModelRegistry` loads `data/models/neural_network.pkl` if it exists and the
+   feature layout matches. Otherwise the model stays untrained.
+9. On startup the app logs `Simulation ready: <n> bars, status=..., speed=...`.
+10. `/api/health` returns status and the public settings.
+
+In live mode the loop polls every `LIVE_POLL_SECONDS`, runs decisions every
+`LIVE_DECISION_SECONDS`, and performs a daily reload every `LIVE_RELOAD_SECONDS`
+(default 24 hours). The reload sets the clock back to running, refreshes
+completed daily sessions when due, resets the poll and decision timers, and
+immediately polls quotes and runs decisions. If a live decision is due while
+the market is open, the agents can submit buy, sell, short and cover orders.
+The Render blueprint sets `SIM_MODE=live`, `SIM_AUTOSTART=1` and
+`RISK_PROFILE=aggressive`, so the deployment stays in live mode.
+
+With the free Render plan, the filesystem is ephemeral. The database and the
+model are lost on restart unless you attach a disk and set `DB_PATH` and
+`MODEL_DIR` to paths on it. A sleeping free instance also stops the loop until
+traffic wakes it; the daily reload only runs while the process is awake.
+
+---
+
+## 20. Live agent limits and neural model
+
+### Live limits (aggressive default vs standard)
+
+| Agent | Profile | Entry | Exit | Max names | Long size | Short size | Max long invested |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Price | aggressive | 0.30 | −0.05 | 4 | 25% | 20% | 100% |
+| Price | standard | 0.45 | −0.05 | 2 | 16% | — | 32% |
+| News | aggressive | 0.25 | −0.05 | 4 | 25% | 20% | 100% |
+| News | standard | 0.35 | −0.05 | 2 | 16% | — | 32% |
+| Combined | aggressive | 0.30 | −0.05 | 5 | 20% | 15% | 100% |
+| Combined | standard | 0.45 | −0.05 | 3 | 13% | — | 39% |
+| Neural | aggressive | 0.30 | −0.20 | 5 | 20% | 15% | 100% |
+| Neural | standard | 0.64 | 0.00 | 10 | 10% | — | 100% |
+
+- Price AI inputs: close prices only. It does not use volume.
+- Neural AI maps each stock to a percentile of that bar's cross-section, then to
+  `percentile × 2 − 1`. The score cache key uses bar, model version, sim time,
+  news count and price sum.
+
+### Neural model details
+
+Features (26): `trend`, `momentum`, `cross`, `volatility`, `return_5`,
+`return_20`, `news`, `news_count`, `price_news`, `market_trend`,
+`volume_trend` (the only feature that uses volume), `rsi14`, `range_pos_20`,
+`dist_sma20`, `dist_sma50`, `return_1`, `return_3`, `return_10`,
+`vol_ratio_5_20`, `market_return_5`, `market_return_20`, `market_vol_20`,
+`relative_strength_20`, `sector_relative_20`, `market_breadth`, `news_1d`.
+
+- Target: within-session rank of the 5-bar forward return, scaled to −0.5..0.5.
+- Network: `MLPRegressor(hidden_layer_sizes=(48, 24), activation="relu",
+  solver="adam", alpha=1e-4, batch_size=512, learning_rate_init=1e-3,
+  max_iter=120, early_stopping=True, n_iter_no_change=8)`.
+- Features are standardised with the training mean and standard deviation.
+- Validation slice: the last 20% of bars, with a minimum of 60.
+- Final model refits on all labelled rows. The artifact is written to a
+  temporary file and atomically renamed to `neural_network.pkl`.
+- Retraining runs every `ML_RETRAIN_BARS` (default 60) bars in a daemon thread.
+  The old model stays active until the new one is written.
+- Scoring gate: if `bar_index <= train_end_bar`, scoring returns an empty dict.
+  A model trained through bar N is used only on bar N+1 and later.
+- Validation metrics on days with at least 30 names: **Rank IC** (Spearman
+  correlation between scores and 5-bar forward returns) and **Top-10 Excess**
+  (mean forward return of the 10 highest scores minus the mean of all scored
+  names, in basis points). These appear in the Models view and are not part of
+  the experiment results.
+
+---
+
+## 21. Walk-forward experiment results
+
+### Protocol details
+
+- Data: 10 years, 2016-11-14 to 2026-11-13, 2,514 sessions, 321,204 bars,
+  316,738 feature rows, 128 tickers.
+- Evaluation period: 2021-11-15 to 2026-11-13, five expanding-window folds of
+  about one year.
+- Purge: a training row is kept only if `offset + 5 <= validation_start − 1`.
+- Features use only bars, volume and headlines at or before the row's close.
+- Trading rule: long only; entries at or above the 82nd percentile; up to ten
+  positions at 10% of equity each; exit below the 50th percentile; next-open
+  fills; 5 bps per side; starting capital $10,000. One continuous curve, never
+  reset between folds.
+
+### Models
+
+| Model | Features | Target |
+| --- | --- | --- |
+| Price AI | Rule score | Rule score |
+| News AI | Rule score | Rule score |
+| Combined AI | Rule score | Rule score |
+| Random Forest | 11 compact features | Raw 5-bar return, clamped ±25% |
+| Gradient Boosting | 11 compact features | Raw 5-bar return, clamped ±25% |
+| Neural Network | 26 features | Within-day rank of the 5-bar return |
+
+Tree baselines: Random Forest, 140 trees, max depth 8, min samples per leaf 40,
+max features 0.7, seed 20260914. Gradient Boosting:
+`HistGradientBoostingRegressor`, 300 iterations, learning rate 0.035, 31
+leaves, L2 0.5, early stopping on a random 10% slice. Neural network: the same
+(48, 24) MLP as live, trained on the rank target.
+
+### Metrics
+
+- Total return: final equity / starting capital.
+- Annualised: `(final/starting)^(252/days) − 1`.
+- Volatility: standard deviation of daily returns × √252.
+- Sharpe: mean daily return / standard deviation × √252, zero risk-free rate.
+- Max drawdown: largest peak-to-trough decline.
+- Calmar: annualised return / max drawdown.
+- Turnover: traded notional / average of starting and ending equity.
+- Average exposure: mean of position value / equity over all days.
+- Regime: SPY close vs its 200-day average; above is bull, below is bear.
+
+### Results after 5 bps per side
+
+| Model | Final equity | Return | Annualised | Vol | Sharpe | Max DD | Calmar | Trades | Turnover | Exposure |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Combined AI | $23,345.91 | 133.46% | 18.56% | 16.00% | 1.145 | 16.40% | 1.132 | 4,101 | 126.50× | 94.11% |
+| Price AI | $20,144.92 | 101.45% | 15.10% | 16.81% | 0.922 | 17.49% | 0.863 | 3,983 | 128.88× | 94.17% |
+| Gradient Boosting | $19,483.94 | 94.84% | 14.33% | 17.43% | 0.856 | 19.96% | 0.718 | 7,136 | 314.12× | 85.22% |
+| Random Forest | $18,061.24 | 80.61% | 12.60% | 19.31% | 0.712 | 20.39% | 0.618 | 3,873 | 130.97× | 93.45% |
+| Neural Network | $16,448.30 | 64.48% | 10.51% | 16.78% | 0.680 | 25.80% | 0.407 | 8,208 | 349.44× | 82.80% |
+| News AI | $12,257.18 | 22.57% | 4.17% | 14.40% | 0.356 | 28.37% | 0.147 | 6,473 | 248.18× | 87.78% |
+| SPY | not reported | 61.29% | not reported | not reported | not reported | not reported | not reported | 0 | 0 | 100% |
+
+SPY returned 61.39% before cost and 61.29% after one entry and one exit at 5 bps
+per side. Its fold returns were −15.47%, 12.61%, 32.80%, 13.26% and 12.27%.
+
+Per-fold returns (percent):
+
+| Model | F1 | F2 | F3 | F4 | F5 |
+| --- | --- | --- | --- | --- | --- |
+| Combined AI | 8.97 | 8.90 | 46.63 | 8.33 | 23.61 |
+| Price AI | 15.65 | 7.01 | 25.44 | −2.99 | 34.55 |
+| Gradient Boosting | −3.03 | 3.98 | 32.76 | 23.87 | 19.53 |
+| Random Forest | −5.27 | 10.10 | 32.12 | 24.30 | 6.05 |
+| Neural Network | −5.93 | 5.37 | 5.91 | 16.12 | 34.63 |
+| News AI | −17.31 | 3.02 | 5.57 | 9.36 | 24.17 |
+
+No fold reached 100%. The best fold was Combined AI in F3 at 46.63%.
+
+Regime split:
+
+| Model | Bull return | Bull Sharpe | Bear return | Bear Sharpe |
+| --- | --- | --- | --- | --- |
+| Combined AI | 168.16% | 1.945 | −12.94% | −0.442 |
+| Price AI | 108.15% | 1.400 | −3.22% | −0.009 |
+| Gradient Boosting | 125.32% | 1.419 | −13.53% | −0.470 |
+| Random Forest | 98.95% | 1.115 | −9.22% | −0.224 |
+| Neural Network | 77.41% | 1.162 | −7.29% | −0.149 |
+| News AI | 59.90% | 1.076 | −23.35% | −1.038 |
+
+Every model lost money in the bear regime. Price AI lost the least.
+
+---
+
+## 22. Known bugs and weak points
+
+Ordered by impact. Each names the file or area.
+
+1. **Fold returns skip boundary days.** Each fold starts after the previous fold
+   ends, so fold returns do not compound exactly to the total. For example,
+   Combined folds multiply to 133.00% against a reported 133.46%. Report
+   cumulative segments, or say the fold values are approximate.
+2. **Random early-stopping splits leak across time.** Both the MLP and the
+   gradient booster take a random validation slice. Rows from the same day can
+   land on both sides. Use a chronological tail split.
+3. **News is uninformative by construction.** Mood is random and independent of
+   returns. News AI cannot demonstrate a real edge.
+4. **Tree baselines are not equal-spec.** They get 11 features and a raw-return
+   target. Neural AI gets 26 features and a rank target. Say so wherever the
+   table appears, or add an equal-spec control.
+5. **Aggressive short selling can bleed.** Earlier live counter-trend shorts
+   lost money in choppy and rising tapes. The aggressive default reintroduces
+   them on purpose; short positions still pay borrow fees and are capped at 20%
+   per name and 50% total.
+6. **Concentration risk is now high.** A single long name can reach 100% of
+   equity in the aggressive profile, and four or five names can exhaust cash.
+   One bad week can produce large losses, not guaranteed large gains.
+7. **Forecast confidence is not calibrated.** It is a rescaled score. The
+   expected move is a heuristic, not a fitted interval.
+8. **Non-finite model output is replaced with 0.0 silently.**
+   `model_registry.py` maps NaN or inf to 0.0. Log the count, or drop the ticker.
+9. **Score cache key can collide.** It sums all prices and counts news. Two
+   contexts can share a key. Use a hash of the visible bar set.
+10. **Retrain read is not atomic with writes.** `start_training` reads all bars
+    and filters by `up_to_bar`. A write racing the read can be missed.
+11. **Zero-volatility fallback is arbitrary.** `expected_move_pct` uses
+    `score × 3` when volatility is missing. Return no forecast instead.
+12. **No spread, slippage or market impact.** Costs are 5 bps. Turnover is 126×
+    to 349× per year. Real costs would hurt the high-turnover models most.
+13. **Survivorship bias.** The universe is today's list. Delisted names are
+    absent.
+14. **One seed, one pass.** No seed sweep and no confidence interval on the
+    results.
+15. **No auth.** The API is public. It cannot trade real money, but anyone can
+    pause it or place paper orders.
+16. **No win rate in the experiment output.** The live code computes it, but
+    `results.json` does not store it, so it cannot be reported for the six
+    models.
+17. **Free hosting can still sleep.** The daily live reload, self-ping, frontend
+    heartbeat and GitHub cron only work while the instance is awake or being
+    woken. A free instance that sleeps pauses live polling and decisions.
+18. **Ephemeral storage.** The database and model file reset on a free Render
+    restart or redeploy unless a disk is attached and paths are configured.
+
+---
+
+## 23. Improvement roadmap
+
+Short term, low risk:
+
+1. Make fold reporting explicit about segments.
+2. Add a chronological validation split for early stopping.
+3. Fix the cache key and the zero-volatility fallback.
+4. Add a regression test that asserts the 82nd-percentile rule and the
+   no-reset behaviour.
+
+Medium term:
+
+5. Add a walk-forward experiment for the aggressive live rules, including
+   shorting, so the dashboard and the report can be compared and the short
+   bleed can be measured.
+6. Add an equal-spec neural model, 11 features and a raw target, so the feature
+   and target effects can be separated.
+7. Add a price-only baseline with the 26 features and no news columns.
+8. Add a hold-band or minimum holding period to cut turnover.
+9. Rerun with 10–20 bps costs and a simple slippage model.
+10. Run 5–10 seeds and report mean and spread.
+11. Add a per-agent risk-profile switch and show it in the dashboard so a user
+    can compare standard and aggressive live agents side by side.
+
+Long term:
+
+12. Replace synthetic headlines with dated real headlines, or a sentiment model
+    on real text.
+13. Add delisted tickers and a point-in-time universe.
+14. Add per-model cost and exposure attribution to the results file.
+15. Add a persistent disk and external uptime monitor for truly always-on live
+    operation. The simulator still cannot guarantee 100–500% weekly gains;
+    higher risk raises both the possible gain and the possible loss.

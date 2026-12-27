@@ -109,14 +109,14 @@ The six-model experiment uses one identical portfolio rule:
 - Starting capital: $10,000.
 - Long-only.
 - Rank scores cross-sectionally each session.
-- Enter the top ten names above the 82nd percentile.
+- Enter names at or above the 82nd percentile, up to ten names.
 - Exit below the 50th percentile.
 - Target 10% of equity per position.
 - Fill at the next open.
 - Pay 5 bps per side.
 - Mark positions at the close.
 
-This rule is intentionally simple and common across models. It is not a claim that the top-ten ranking is optimal; it isolates the signal from portfolio-construction differences. The entry, exit, position-size and position-count settings were selected from a small grid, so the five-year result is in-sample for that parameter choice and is not independent confirmation.
+This rule is intentionally simple and common across models. It is not a claim that the percentile ranking is optimal; it isolates the signal from portfolio-construction differences. The entry, exit, position-size and position-count settings were selected from a small grid, so the five-year result is in-sample for that parameter choice and is not independent confirmation.
 
 ## Metrics
 

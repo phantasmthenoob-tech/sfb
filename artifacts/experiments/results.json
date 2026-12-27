@@ -13,7 +13,7 @@
     "exit_percentile": 0.5,
     "ml_target": "RF/GB raw five-session return; neural network cross-sectional return rank",
     "ml_features": "RF/GB 11 compact features; neural network 26 features",
-    "rule": "Long-only, top-10 percentile ranks, next-open fills; identical for every model."
+    "rule": "Long-only; entries at or above the 82nd percentile, exits below the 50th percentile, at most 10 positions at 10% of equity each, next-open fills, 5 bps per side; identical for every model."
   },
   "versions": {
     "python": "3.12.3",

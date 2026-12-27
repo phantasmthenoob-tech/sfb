@@ -1,0 +1,2417 @@
+{
+  "generated_at": "2026-12-27T22:00:44.423304+00:00",
+  "strategy": "aggressive live profile, one-month independent bursts",
+  "assumptions": {
+    "starting_capital_per_burst": 10000.0,
+    "fee_bps_per_side": 5.0,
+    "borrow_rate_annual": 0.08,
+    "max_long_position_pct": 1.0,
+    "max_short_position_pct": 0.2,
+    "max_total_short_pct": 0.5,
+    "next_open_fills": true,
+    "liquidated_at_last_close": true,
+    "scores": "Rule scores from cached bars/news; Neural AI walk-forward MLP retrained every 60 sessions after 120 sessions",
+    "warmup": "Indicators use cached history before each burst; account resets each month"
+  },
+  "data": {
+    "db": "data/simulation.db",
+    "sessions": 1255,
+    "stocks": 120,
+    "first_session": "2021-11-15",
+    "last_session": "2026-11-13",
+    "feature_rows": 148200,
+    "months": 61,
+    "neural_walk_forward_runs": 19,
+    "seed": 20260914
+  },
+  "models": {
+    "Price AI": {
+      "parameters": {
+        "entry": 0.3,
+        "exit": -0.05,
+        "max_entries": 4,
+        "long_pct": 0.25,
+        "short_pct": 0.2,
+        "allow_short": true,
+        "retrain_bars": 0
+      },
+      "summary": {
+        "months": 61,
+        "positive_months": 36,
+        "negative_months": 24,
+        "flat_months": 1,
+        "win_rate_pct": 59.0,
+        "average_month_pct": 0.5,
+        "median_month_pct": 1.11,
+        "stdev_month_pct": 6.79,
+        "best_month": {
+          "month": "2026-05",
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-29",
+          "return_pct": 19.18,
+          "final_equity": 11917.64,
+          "trades": 56,
+          "max_drawdown_pct": 7.76
+        },
+        "worst_month": {
+          "month": "2022-06",
+          "start_date": "2022-06-01",
+          "end_date": "2022-06-30",
+          "return_pct": -17.61,
+          "final_equity": 8239.29,
+          "trades": 56,
+          "max_drawdown_pct": 18.22
+        },
+        "months_over_100pct": 0,
+        "months_over_500pct": 0,
+        "months_loss_over_50pct": 0,
+        "worst_month_drawdown_pct": 18.22,
+        "compounded_return_pct": 17.98,
+        "compounded_multiple": 1.18,
+        "total_trades": 3684
+      },
+      "months": [
+        {
+          "month": "2021-11",
+          "start_date": "2021-11-15",
+          "end_date": "2021-11-30",
+          "return_pct": 0.0,
+          "final_equity": 10000.0,
+          "trades": 0,
+          "max_drawdown_pct": 0.0
+        },
+        {
+          "month": "2021-12",
+          "start_date": "2021-12-01",
+          "end_date": "2021-12-31",
+          "return_pct": 0.77,
+          "final_equity": 10076.86,
+          "trades": 38,
+          "max_drawdown_pct": 3.62
+        },
+        {
+          "month": "2022-01",
+          "start_date": "2022-01-03",
+          "end_date": "2022-01-31",
+          "return_pct": 5.72,
+          "final_equity": 10571.56,
+          "trades": 52,
+          "max_drawdown_pct": 4.73
+        },
+        {
+          "month": "2022-02",
+          "start_date": "2022-02-01",
+          "end_date": "2022-02-28",
+          "return_pct": 9.3,
+          "final_equity": 10929.75,
+          "trades": 56,
+          "max_drawdown_pct": 3.37
+        },
+        {
+          "month": "2022-03",
+          "start_date": "2022-03-01",
+          "end_date": "2022-03-31",
+          "return_pct": -2.5,
+          "final_equity": 9749.91,
+          "trades": 72,
+          "max_drawdown_pct": 13.42
+        },
+        {
+          "month": "2022-04",
+          "start_date": "2022-04-01",
+          "end_date": "2022-04-29",
+          "return_pct": -5.08,
+          "final_equity": 9491.9,
+          "trades": 68,
+          "max_drawdown_pct": 7.43
+        },
+        {
+          "month": "2022-05",
+          "start_date": "2022-05-02",
+          "end_date": "2022-05-31",
+          "return_pct": 3.57,
+          "final_equity": 10357.45,
+          "trades": 56,
+          "max_drawdown_pct": 7.85
+        },
+        {
+          "month": "2022-06",
+          "start_date": "2022-06-01",
+          "end_date": "2022-06-30",
+          "return_pct": -17.61,
+          "final_equity": 8239.29,
+          "trades": 56,
+          "max_drawdown_pct": 18.22
+        },
+        {
+          "month": "2022-07",
+          "start_date": "2022-07-01",
+          "end_date": "2022-07-29",
+          "return_pct": 1.11,
+          "final_equity": 10111.5,
+          "trades": 66,
+          "max_drawdown_pct": 3.55
+        },
+        {
+          "month": "2022-08",
+          "start_date": "2022-08-01",
+          "end_date": "2022-08-31",
+          "return_pct": 0.75,
+          "final_equity": 10074.98,
+          "trades": 56,
+          "max_drawdown_pct": 8.09
+        },
+        {
+          "month": "2022-09",
+          "start_date": "2022-09-01",
+          "end_date": "2022-09-30",
+          "return_pct": -13.79,
+          "final_equity": 8620.79,
+          "trades": 58,
+          "max_drawdown_pct": 13.79
+        },
+        {
+          "month": "2022-10",
+          "start_date": "2022-10-03",
+          "end_date": "2022-10-31",
+          "return_pct": 6.8,
+          "final_equity": 10679.84,
+          "trades": 44,
+          "max_drawdown_pct": 5.27
+        },
+        {
+          "month": "2022-11",
+          "start_date": "2022-11-01",
+          "end_date": "2022-11-30",
+          "return_pct": 1.36,
+          "final_equity": 10135.68,
+          "trades": 50,
+          "max_drawdown_pct": 5.5
+        },
+        {
+          "month": "2022-12",
+          "start_date": "2022-12-01",
+          "end_date": "2022-12-30",
+          "return_pct": 0.94,
+          "final_equity": 10094.41,
+          "trades": 56,
+          "max_drawdown_pct": 4.1
+        },
+        {
+          "month": "2023-01",
+          "start_date": "2023-01-03",
+          "end_date": "2023-01-31",
+          "return_pct": 6.15,
+          "final_equity": 10614.51,
+          "trades": 46,
+          "max_drawdown_pct": 3.85
+        },
+        {
+          "month": "2023-02",
+          "start_date": "2023-02-01",
+          "end_date": "2023-02-28",
+          "return_pct": 2.24,
+          "final_equity": 10223.78,
+          "trades": 62,
+          "max_drawdown_pct": 8.26
+        },
+        {
+          "month": "2023-03",
+          "start_date": "2023-03-01",
+          "end_date": "2023-03-31",
+          "return_pct": 3.11,
+          "final_equity": 10310.79,
+          "trades": 58,
+          "max_drawdown_pct": 6.03
+        },
+        {
+          "month": "2023-04",
+          "start_date": "2023-04-03",
+          "end_date": "2023-04-28",
+          "return_pct": -8.81,
+          "final_equity": 9119.03,
+          "trades": 58,
+          "max_drawdown_pct": 10.19
+        },
+        {
+          "month": "2023-05",
+          "start_date": "2023-05-01",
+          "end_date": "2023-05-31",
+          "return_pct": 8.93,
+          "final_equity": 10892.58,
+          "trades": 62,
+          "max_drawdown_pct": 1.68
+        },
+        {
+          "month": "2023-06",
+          "start_date": "2023-06-01",
+          "end_date": "2023-06-30",
+          "return_pct": 11.42,
+          "final_equity": 11141.93,
+          "trades": 36,
+          "max_drawdown_pct": 8.12
+        },
+        {
+          "month": "2023-07",
+          "start_date": "2023-07-03",
+          "end_date": "2023-07-31",
+          "return_pct": 3.77,
+          "final_equity": 10376.52,
+          "trades": 42,
+          "max_drawdown_pct": 3.18
+        },
+        {
+          "month": "2023-08",
+          "start_date": "2023-08-01",
+          "end_date": "2023-08-31",
+          "return_pct": 2.68,
+          "final_equity": 10267.94,
+          "trades": 68,
+          "max_drawdown_pct": 5.02
+        },
+        {
+          "month": "2023-09",
+          "start_date": "2023-09-01",
+          "end_date": "2023-09-29",
+          "return_pct": -7.86,
+          "final_equity": 9214.13,
+          "trades": 68,
+          "max_drawdown_pct": 9.34
+        },
+        {
+          "month": "2023-10",
+          "start_date": "2023-10-02",
+          "end_date": "2023-10-31",
+          "return_pct": -7.88,
+          "final_equity": 9211.63,
+          "trades": 90,
+          "max_drawdown_pct": 9.16
+        },
+        {
+          "month": "2023-11",
+          "start_date": "2023-11-01",
+          "end_date": "2023-11-30",
+          "return_pct": 9.56,
+          "final_equity": 10956.06,
+          "trades": 50,
+          "max_drawdown_pct": 1.49
+        },
+        {
+          "month": "2023-12",
+          "start_date": "2023-12-01",
+          "end_date": "2023-12-29",
+          "return_pct": 1.36,
+          "final_equity": 10135.7,
+          "trades": 54,
+          "max_drawdown_pct": 2.97
+        },
+        {
+          "month": "2024-01",
+          "start_date": "2024-01-02",
+          "end_date": "2024-01-31",
+          "return_pct": 2.65,
+          "final_equity": 10265.26,
+          "trades": 60,
+          "max_drawdown_pct": 4.05
+        },
+        {
+          "month": "2024-02",
+          "start_date": "2024-02-01",
+          "end_date": "2024-02-29",
+          "return_pct": 2.13,
+          "final_equity": 10213.48,
+          "trades": 50,
+          "max_drawdown_pct": 3.16
+        },
+        {
+          "month": "2024-03",
+          "start_date": "2024-03-01",
+          "end_date": "2024-03-28",
+          "return_pct": -7.76,
+          "final_equity": 9224.15,
+          "trades": 58,
+          "max_drawdown_pct": 12.35
+        },
+        {
+          "month": "2024-04",
+          "start_date": "2024-04-01",
+          "end_date": "2024-04-30",
+          "return_pct": -1.72,
+          "final_equity": 9828.13,
+          "trades": 58,
+          "max_drawdown_pct": 5.98
+        },
+        {
+          "month": "2024-05",
+          "start_date": "2024-05-01",
+          "end_date": "2024-05-31",
+          "return_pct": 0.17,
+          "final_equity": 10017.12,
+          "trades": 66,
+          "max_drawdown_pct": 2.82
+        },
+        {
+          "month": "2024-06",
+          "start_date": "2024-06-03",
+          "end_date": "2024-06-28",
+          "return_pct": 1.26,
+          "final_equity": 10125.7,
+          "trades": 64,
+          "max_drawdown_pct": 5.05
+        },
+        {
+          "month": "2024-07",
+          "start_date": "2024-07-01",
+          "end_date": "2024-07-31",
+          "return_pct": 0.95,
+          "final_equity": 10094.78,
+          "trades": 88,
+          "max_drawdown_pct": 9.1
+        },
+        {
+          "month": "2024-08",
+          "start_date": "2024-08-01",
+          "end_date": "2024-08-30",
+          "return_pct": -3.12,
+          "final_equity": 9687.62,
+          "trades": 50,
+          "max_drawdown_pct": 4.69
+        },
+        {
+          "month": "2024-09",
+          "start_date": "2024-09-03",
+          "end_date": "2024-09-30",
+          "return_pct": 3.92,
+          "final_equity": 10392.05,
+          "trades": 68,
+          "max_drawdown_pct": 2.95
+        },
+        {
+          "month": "2024-10",
+          "start_date": "2024-10-01",
+          "end_date": "2024-10-31",
+          "return_pct": -3.24,
+          "final_equity": 9676.06,
+          "trades": 78,
+          "max_drawdown_pct": 5.18
+        },
+        {
+          "month": "2024-11",
+          "start_date": "2024-11-01",
+          "end_date": "2024-11-29",
+          "return_pct": 8.29,
+          "final_equity": 10828.97,
+          "trades": 64,
+          "max_drawdown_pct": 3.76
+        },
+        {
+          "month": "2024-12",
+          "start_date": "2024-12-02",
+          "end_date": "2024-12-31",
+          "return_pct": 3.2,
+          "final_equity": 10319.82,
+          "trades": 62,
+          "max_drawdown_pct": 7.37
+        },
+        {
+          "month": "2025-01",
+          "start_date": "2025-01-02",
+          "end_date": "2025-01-31",
+          "return_pct": -8.34,
+          "final_equity": 9165.7,
+          "trades": 90,
+          "max_drawdown_pct": 8.88
+        },
+        {
+          "month": "2025-02",
+          "start_date": "2025-02-03",
+          "end_date": "2025-02-28",
+          "return_pct": 5.92,
+          "final_equity": 10592.17,
+          "trades": 60,
+          "max_drawdown_pct": 1.45
+        },
+        {
+          "month": "2025-03",
+          "start_date": "2025-03-03",
+          "end_date": "2025-03-31",
+          "return_pct": -6.31,
+          "final_equity": 9369.03,
+          "trades": 74,
+          "max_drawdown_pct": 10.39
+        },
+        {
+          "month": "2025-04",
+          "start_date": "2025-04-01",
+          "end_date": "2025-04-30",
+          "return_pct": -7.05,
+          "final_equity": 9294.81,
+          "trades": 42,
+          "max_drawdown_pct": 12.8
+        },
+        {
+          "month": "2025-05",
+          "start_date": "2025-05-01",
+          "end_date": "2025-05-30",
+          "return_pct": 18.19,
+          "final_equity": 11818.54,
+          "trades": 34,
+          "max_drawdown_pct": 2.92
+        },
+        {
+          "month": "2025-06",
+          "start_date": "2025-06-02",
+          "end_date": "2025-06-30",
+          "return_pct": 3.12,
+          "final_equity": 10312.27,
+          "trades": 72,
+          "max_drawdown_pct": 4.25
+        },
+        {
+          "month": "2025-07",
+          "start_date": "2025-07-01",
+          "end_date": "2025-07-31",
+          "return_pct": 3.27,
+          "final_equity": 10326.75,
+          "trades": 70,
+          "max_drawdown_pct": 3.47
+        },
+        {
+          "month": "2025-08",
+          "start_date": "2025-08-01",
+          "end_date": "2025-08-29",
+          "return_pct": -0.77,
+          "final_equity": 9922.56,
+          "trades": 82,
+          "max_drawdown_pct": 3.74
+        },
+        {
+          "month": "2025-09",
+          "start_date": "2025-09-02",
+          "end_date": "2025-09-30",
+          "return_pct": 1.23,
+          "final_equity": 10123.15,
+          "trades": 64,
+          "max_drawdown_pct": 2.54
+        },
+        {
+          "month": "2025-10",
+          "start_date": "2025-10-01",
+          "end_date": "2025-10-31",
+          "return_pct": -3.6,
+          "final_equity": 9639.91,
+          "trades": 86,
+          "max_drawdown_pct": 6.6
+        },
+        {
+          "month": "2025-11",
+          "start_date": "2025-11-03",
+          "end_date": "2025-11-28",
+          "return_pct": -1.42,
+          "final_equity": 9858.29,
+          "trades": 58,
+          "max_drawdown_pct": 6.6
+        },
+        {
+          "month": "2025-12",
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-31",
+          "return_pct": -5.58,
+          "final_equity": 9441.94,
+          "trades": 90,
+          "max_drawdown_pct": 7.95
+        },
+        {
+          "month": "2026-01",
+          "start_date": "2026-01-02",
+          "end_date": "2026-01-30",
+          "return_pct": 4.91,
+          "final_equity": 10491.11,
+          "trades": 58,
+          "max_drawdown_pct": 6.37
+        },
+        {
+          "month": "2026-02",
+          "start_date": "2026-02-02",
+          "end_date": "2026-02-27",
+          "return_pct": 4.57,
+          "final_equity": 10457.46,
+          "trades": 50,
+          "max_drawdown_pct": 3.96
+        },
+        {
+          "month": "2026-03",
+          "start_date": "2026-03-02",
+          "end_date": "2026-03-31",
+          "return_pct": 2.77,
+          "final_equity": 10277.29,
+          "trades": 72,
+          "max_drawdown_pct": 5.7
+        },
+        {
+          "month": "2026-04",
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30",
+          "return_pct": -2.49,
+          "final_equity": 9750.77,
+          "trades": 62,
+          "max_drawdown_pct": 3.83
+        },
+        {
+          "month": "2026-05",
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-29",
+          "return_pct": 19.18,
+          "final_equity": 11917.64,
+          "trades": 56,
+          "max_drawdown_pct": 7.76
+        },
+        {
+          "month": "2026-06",
+          "start_date": "2026-06-01",
+          "end_date": "2026-06-30",
+          "return_pct": -5.66,
+          "final_equity": 9434.11,
+          "trades": 70,
+          "max_drawdown_pct": 15.37
+        },
+        {
+          "month": "2026-07",
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31",
+          "return_pct": -8.86,
+          "final_equity": 9113.58,
+          "trades": 60,
+          "max_drawdown_pct": 13.12
+        },
+        {
+          "month": "2026-08",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-31",
+          "return_pct": 10.19,
+          "final_equity": 11019.32,
+          "trades": 52,
+          "max_drawdown_pct": 3.74
+        },
+        {
+          "month": "2026-09",
+          "start_date": "2026-09-01",
+          "end_date": "2026-09-30",
+          "return_pct": -3.25,
+          "final_equity": 9674.71,
+          "trades": 82,
+          "max_drawdown_pct": 5.61
+        },
+        {
+          "month": "2026-10",
+          "start_date": "2026-10-01",
+          "end_date": "2026-10-30",
+          "return_pct": -9.16,
+          "final_equity": 9084.38,
+          "trades": 72,
+          "max_drawdown_pct": 9.94
+        },
+        {
+          "month": "2026-11",
+          "start_date": "2026-11-02",
+          "end_date": "2026-11-13",
+          "return_pct": -3.04,
+          "final_equity": 9695.59,
+          "trades": 40,
+          "max_drawdown_pct": 6.55
+        }
+      ]
+    },
+    "News AI": {
+      "parameters": {
+        "entry": 0.25,
+        "exit": -0.05,
+        "max_entries": 4,
+        "long_pct": 0.25,
+        "short_pct": 0.2,
+        "allow_short": true,
+        "retrain_bars": 0
+      },
+      "summary": {
+        "months": 61,
+        "positive_months": 30,
+        "negative_months": 30,
+        "flat_months": 1,
+        "win_rate_pct": 49.2,
+        "average_month_pct": 0.06,
+        "median_month_pct": 0.0,
+        "stdev_month_pct": 5.26,
+        "best_month": {
+          "month": "2023-11",
+          "start_date": "2023-11-01",
+          "end_date": "2023-11-30",
+          "return_pct": 11.27,
+          "final_equity": 11126.96,
+          "trades": 72,
+          "max_drawdown_pct": 1.42
+        },
+        "worst_month": {
+          "month": "2022-06",
+          "start_date": "2022-06-01",
+          "end_date": "2022-06-30",
+          "return_pct": -13.72,
+          "final_equity": 8628.31,
+          "trades": 56,
+          "max_drawdown_pct": 15.55
+        },
+        "months_over_100pct": 0,
+        "months_over_500pct": 0,
+        "months_loss_over_50pct": 0,
+        "worst_month_drawdown_pct": 15.55,
+        "compounded_return_pct": -4.79,
+        "compounded_multiple": 0.952,
+        "total_trades": 3912
+      },
+      "months": [
+        {
+          "month": "2021-11",
+          "start_date": "2021-11-15",
+          "end_date": "2021-11-30",
+          "return_pct": 0.0,
+          "final_equity": 10000.0,
+          "trades": 0,
+          "max_drawdown_pct": 0.0
+        },
+        {
+          "month": "2021-12",
+          "start_date": "2021-12-01",
+          "end_date": "2021-12-31",
+          "return_pct": 0.22,
+          "final_equity": 10022.48,
+          "trades": 38,
+          "max_drawdown_pct": 2.82
+        },
+        {
+          "month": "2022-01",
+          "start_date": "2022-01-03",
+          "end_date": "2022-01-31",
+          "return_pct": -2.24,
+          "final_equity": 9775.97,
+          "trades": 72,
+          "max_drawdown_pct": 5.78
+        },
+        {
+          "month": "2022-02",
+          "start_date": "2022-02-01",
+          "end_date": "2022-02-28",
+          "return_pct": -3.88,
+          "final_equity": 9611.93,
+          "trades": 48,
+          "max_drawdown_pct": 5.01
+        },
+        {
+          "month": "2022-03",
+          "start_date": "2022-03-01",
+          "end_date": "2022-03-31",
+          "return_pct": 10.1,
+          "final_equity": 11009.64,
+          "trades": 78,
+          "max_drawdown_pct": 10.07
+        },
+        {
+          "month": "2022-04",
+          "start_date": "2022-04-01",
+          "end_date": "2022-04-29",
+          "return_pct": -2.51,
+          "final_equity": 9749.48,
+          "trades": 72,
+          "max_drawdown_pct": 4.66
+        },
+        {
+          "month": "2022-05",
+          "start_date": "2022-05-02",
+          "end_date": "2022-05-31",
+          "return_pct": -1.84,
+          "final_equity": 9816.12,
+          "trades": 68,
+          "max_drawdown_pct": 8.69
+        },
+        {
+          "month": "2022-06",
+          "start_date": "2022-06-01",
+          "end_date": "2022-06-30",
+          "return_pct": -13.72,
+          "final_equity": 8628.31,
+          "trades": 56,
+          "max_drawdown_pct": 15.55
+        },
+        {
+          "month": "2022-07",
+          "start_date": "2022-07-01",
+          "end_date": "2022-07-29",
+          "return_pct": -1.94,
+          "final_equity": 9805.51,
+          "trades": 70,
+          "max_drawdown_pct": 6.4
+        },
+        {
+          "month": "2022-08",
+          "start_date": "2022-08-01",
+          "end_date": "2022-08-31",
+          "return_pct": -2.49,
+          "final_equity": 9750.63,
+          "trades": 84,
+          "max_drawdown_pct": 6.23
+        },
+        {
+          "month": "2022-09",
+          "start_date": "2022-09-01",
+          "end_date": "2022-09-30",
+          "return_pct": -10.07,
+          "final_equity": 8993.31,
+          "trades": 42,
+          "max_drawdown_pct": 10.07
+        },
+        {
+          "month": "2022-10",
+          "start_date": "2022-10-03",
+          "end_date": "2022-10-31",
+          "return_pct": 3.17,
+          "final_equity": 10316.51,
+          "trades": 72,
+          "max_drawdown_pct": 5.08
+        },
+        {
+          "month": "2022-11",
+          "start_date": "2022-11-01",
+          "end_date": "2022-11-30",
+          "return_pct": -1.19,
+          "final_equity": 9881.17,
+          "trades": 78,
+          "max_drawdown_pct": 5.07
+        },
+        {
+          "month": "2022-12",
+          "start_date": "2022-12-01",
+          "end_date": "2022-12-30",
+          "return_pct": 2.16,
+          "final_equity": 10216.41,
+          "trades": 64,
+          "max_drawdown_pct": 3.28
+        },
+        {
+          "month": "2023-01",
+          "start_date": "2023-01-03",
+          "end_date": "2023-01-31",
+          "return_pct": 7.89,
+          "final_equity": 10788.7,
+          "trades": 56,
+          "max_drawdown_pct": 4.01
+        },
+        {
+          "month": "2023-02",
+          "start_date": "2023-02-01",
+          "end_date": "2023-02-28",
+          "return_pct": -5.53,
+          "final_equity": 9447.48,
+          "trades": 60,
+          "max_drawdown_pct": 9.18
+        },
+        {
+          "month": "2023-03",
+          "start_date": "2023-03-01",
+          "end_date": "2023-03-31",
+          "return_pct": -4.64,
+          "final_equity": 9535.65,
+          "trades": 50,
+          "max_drawdown_pct": 8.93
+        },
+        {
+          "month": "2023-04",
+          "start_date": "2023-04-03",
+          "end_date": "2023-04-28",
+          "return_pct": -1.98,
+          "final_equity": 9801.58,
+          "trades": 72,
+          "max_drawdown_pct": 3.41
+        },
+        {
+          "month": "2023-05",
+          "start_date": "2023-05-01",
+          "end_date": "2023-05-31",
+          "return_pct": 2.92,
+          "final_equity": 10291.62,
+          "trades": 48,
+          "max_drawdown_pct": 2.41
+        },
+        {
+          "month": "2023-06",
+          "start_date": "2023-06-01",
+          "end_date": "2023-06-30",
+          "return_pct": 9.33,
+          "final_equity": 10933.25,
+          "trades": 42,
+          "max_drawdown_pct": 3.15
+        },
+        {
+          "month": "2023-07",
+          "start_date": "2023-07-03",
+          "end_date": "2023-07-31",
+          "return_pct": -0.61,
+          "final_equity": 9939.31,
+          "trades": 72,
+          "max_drawdown_pct": 2.99
+        },
+        {
+          "month": "2023-08",
+          "start_date": "2023-08-01",
+          "end_date": "2023-08-31",
+          "return_pct": -1.45,
+          "final_equity": 9854.73,
+          "trades": 56,
+          "max_drawdown_pct": 4.41
+        },
+        {
+          "month": "2023-09",
+          "start_date": "2023-09-01",
+          "end_date": "2023-09-29",
+          "return_pct": -6.16,
+          "final_equity": 9384.42,
+          "trades": 66,
+          "max_drawdown_pct": 6.86
+        },
+        {
+          "month": "2023-10",
+          "start_date": "2023-10-02",
+          "end_date": "2023-10-31",
+          "return_pct": 0.09,
+          "final_equity": 10008.92,
+          "trades": 54,
+          "max_drawdown_pct": 6.47
+        },
+        {
+          "month": "2023-11",
+          "start_date": "2023-11-01",
+          "end_date": "2023-11-30",
+          "return_pct": 11.27,
+          "final_equity": 11126.96,
+          "trades": 72,
+          "max_drawdown_pct": 1.42
+        },
+        {
+          "month": "2023-12",
+          "start_date": "2023-12-01",
+          "end_date": "2023-12-29",
+          "return_pct": 2.79,
+          "final_equity": 10278.54,
+          "trades": 50,
+          "max_drawdown_pct": 0.98
+        },
+        {
+          "month": "2024-01",
+          "start_date": "2024-01-02",
+          "end_date": "2024-01-31",
+          "return_pct": 1.01,
+          "final_equity": 10101.08,
+          "trades": 82,
+          "max_drawdown_pct": 2.82
+        },
+        {
+          "month": "2024-02",
+          "start_date": "2024-02-01",
+          "end_date": "2024-02-29",
+          "return_pct": 2.9,
+          "final_equity": 10290.43,
+          "trades": 68,
+          "max_drawdown_pct": 1.81
+        },
+        {
+          "month": "2024-03",
+          "start_date": "2024-03-01",
+          "end_date": "2024-03-28",
+          "return_pct": 5.33,
+          "final_equity": 10533.28,
+          "trades": 74,
+          "max_drawdown_pct": 2.74
+        },
+        {
+          "month": "2024-04",
+          "start_date": "2024-04-01",
+          "end_date": "2024-04-30",
+          "return_pct": -7.86,
+          "final_equity": 9213.98,
+          "trades": 60,
+          "max_drawdown_pct": 8.64
+        },
+        {
+          "month": "2024-05",
+          "start_date": "2024-05-01",
+          "end_date": "2024-05-31",
+          "return_pct": 0.89,
+          "final_equity": 10088.59,
+          "trades": 60,
+          "max_drawdown_pct": 4.19
+        },
+        {
+          "month": "2024-06",
+          "start_date": "2024-06-03",
+          "end_date": "2024-06-28",
+          "return_pct": 2.36,
+          "final_equity": 10236.33,
+          "trades": 44,
+          "max_drawdown_pct": 2.02
+        },
+        {
+          "month": "2024-07",
+          "start_date": "2024-07-01",
+          "end_date": "2024-07-31",
+          "return_pct": 4.04,
+          "final_equity": 10403.9,
+          "trades": 98,
+          "max_drawdown_pct": 3.79
+        },
+        {
+          "month": "2024-08",
+          "start_date": "2024-08-01",
+          "end_date": "2024-08-30",
+          "return_pct": -3.26,
+          "final_equity": 9673.61,
+          "trades": 64,
+          "max_drawdown_pct": 6.15
+        },
+        {
+          "month": "2024-09",
+          "start_date": "2024-09-03",
+          "end_date": "2024-09-30",
+          "return_pct": 2.51,
+          "final_equity": 10250.64,
+          "trades": 86,
+          "max_drawdown_pct": 2.22
+        },
+        {
+          "month": "2024-10",
+          "start_date": "2024-10-01",
+          "end_date": "2024-10-31",
+          "return_pct": -0.81,
+          "final_equity": 9919.42,
+          "trades": 70,
+          "max_drawdown_pct": 3.11
+        },
+        {
+          "month": "2024-11",
+          "start_date": "2024-11-01",
+          "end_date": "2024-11-29",
+          "return_pct": 5.51,
+          "final_equity": 10550.81,
+          "trades": 52,
+          "max_drawdown_pct": 1.89
+        },
+        {
+          "month": "2024-12",
+          "start_date": "2024-12-02",
+          "end_date": "2024-12-31",
+          "return_pct": -9.53,
+          "final_equity": 9047.21,
+          "trades": 52,
+          "max_drawdown_pct": 9.53
+        },
+        {
+          "month": "2025-01",
+          "start_date": "2025-01-02",
+          "end_date": "2025-01-31",
+          "return_pct": 7.24,
+          "final_equity": 10723.67,
+          "trades": 60,
+          "max_drawdown_pct": 2.39
+        },
+        {
+          "month": "2025-02",
+          "start_date": "2025-02-03",
+          "end_date": "2025-02-28",
+          "return_pct": 1.76,
+          "final_equity": 10176.44,
+          "trades": 68,
+          "max_drawdown_pct": 2.03
+        },
+        {
+          "month": "2025-03",
+          "start_date": "2025-03-03",
+          "end_date": "2025-03-31",
+          "return_pct": -3.76,
+          "final_equity": 9623.9,
+          "trades": 66,
+          "max_drawdown_pct": 4.83
+        },
+        {
+          "month": "2025-04",
+          "start_date": "2025-04-01",
+          "end_date": "2025-04-30",
+          "return_pct": -10.24,
+          "final_equity": 8976.3,
+          "trades": 48,
+          "max_drawdown_pct": 11.87
+        },
+        {
+          "month": "2025-05",
+          "start_date": "2025-05-01",
+          "end_date": "2025-05-30",
+          "return_pct": 3.11,
+          "final_equity": 10311.37,
+          "trades": 70,
+          "max_drawdown_pct": 2.57
+        },
+        {
+          "month": "2025-06",
+          "start_date": "2025-06-02",
+          "end_date": "2025-06-30",
+          "return_pct": 2.2,
+          "final_equity": 10220.0,
+          "trades": 72,
+          "max_drawdown_pct": 1.83
+        },
+        {
+          "month": "2025-07",
+          "start_date": "2025-07-01",
+          "end_date": "2025-07-31",
+          "return_pct": 0.74,
+          "final_equity": 10074.35,
+          "trades": 78,
+          "max_drawdown_pct": 2.49
+        },
+        {
+          "month": "2025-08",
+          "start_date": "2025-08-01",
+          "end_date": "2025-08-29",
+          "return_pct": -1.65,
+          "final_equity": 9835.01,
+          "trades": 70,
+          "max_drawdown_pct": 2.45
+        },
+        {
+          "month": "2025-09",
+          "start_date": "2025-09-02",
+          "end_date": "2025-09-30",
+          "return_pct": 0.23,
+          "final_equity": 10022.63,
+          "trades": 78,
+          "max_drawdown_pct": 3.22
+        },
+        {
+          "month": "2025-10",
+          "start_date": "2025-10-01",
+          "end_date": "2025-10-31",
+          "return_pct": -3.62,
+          "final_equity": 9638.24,
+          "trades": 70,
+          "max_drawdown_pct": 6.29
+        },
+        {
+          "month": "2025-11",
+          "start_date": "2025-11-03",
+          "end_date": "2025-11-28",
+          "return_pct": 1.63,
+          "final_equity": 10162.58,
+          "trades": 64,
+          "max_drawdown_pct": 3.12
+        },
+        {
+          "month": "2025-12",
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-31",
+          "return_pct": -4.94,
+          "final_equity": 9506.36,
+          "trades": 86,
+          "max_drawdown_pct": 5.49
+        },
+        {
+          "month": "2026-01",
+          "start_date": "2026-01-02",
+          "end_date": "2026-01-30",
+          "return_pct": 10.71,
+          "final_equity": 11071.34,
+          "trades": 60,
+          "max_drawdown_pct": 1.19
+        },
+        {
+          "month": "2026-02",
+          "start_date": "2026-02-02",
+          "end_date": "2026-02-27",
+          "return_pct": -1.88,
+          "final_equity": 9812.35,
+          "trades": 76,
+          "max_drawdown_pct": 7.33
+        },
+        {
+          "month": "2026-03",
+          "start_date": "2026-03-02",
+          "end_date": "2026-03-31",
+          "return_pct": -2.79,
+          "final_equity": 9720.68,
+          "trades": 66,
+          "max_drawdown_pct": 6.2
+        },
+        {
+          "month": "2026-04",
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30",
+          "return_pct": 5.18,
+          "final_equity": 10517.78,
+          "trades": 76,
+          "max_drawdown_pct": 3.02
+        },
+        {
+          "month": "2026-05",
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-29",
+          "return_pct": -1.09,
+          "final_equity": 9891.13,
+          "trades": 68,
+          "max_drawdown_pct": 6.31
+        },
+        {
+          "month": "2026-06",
+          "start_date": "2026-06-01",
+          "end_date": "2026-06-30",
+          "return_pct": -2.56,
+          "final_equity": 9744.39,
+          "trades": 66,
+          "max_drawdown_pct": 9.23
+        },
+        {
+          "month": "2026-07",
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31",
+          "return_pct": -1.03,
+          "final_equity": 9896.92,
+          "trades": 66,
+          "max_drawdown_pct": 5.46
+        },
+        {
+          "month": "2026-08",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-31",
+          "return_pct": 5.46,
+          "final_equity": 10546.17,
+          "trades": 74,
+          "max_drawdown_pct": 4.86
+        },
+        {
+          "month": "2026-09",
+          "start_date": "2026-09-01",
+          "end_date": "2026-09-30",
+          "return_pct": -6.37,
+          "final_equity": 9363.47,
+          "trades": 64,
+          "max_drawdown_pct": 8.96
+        },
+        {
+          "month": "2026-10",
+          "start_date": "2026-10-01",
+          "end_date": "2026-10-30",
+          "return_pct": 11.23,
+          "final_equity": 11122.96,
+          "trades": 76,
+          "max_drawdown_pct": 1.72
+        },
+        {
+          "month": "2026-11",
+          "start_date": "2026-11-02",
+          "end_date": "2026-11-13",
+          "return_pct": 1.22,
+          "final_equity": 10121.64,
+          "trades": 40,
+          "max_drawdown_pct": 2.88
+        }
+      ]
+    },
+    "Combined AI": {
+      "parameters": {
+        "entry": 0.3,
+        "exit": -0.05,
+        "max_entries": 5,
+        "long_pct": 0.2,
+        "short_pct": 0.15,
+        "allow_short": true,
+        "retrain_bars": 0
+      },
+      "summary": {
+        "months": 61,
+        "positive_months": 22,
+        "negative_months": 37,
+        "flat_months": 2,
+        "win_rate_pct": 36.1,
+        "average_month_pct": -1.26,
+        "median_month_pct": -1.24,
+        "stdev_month_pct": 5.2,
+        "best_month": {
+          "month": "2022-10",
+          "start_date": "2022-10-03",
+          "end_date": "2022-10-31",
+          "return_pct": 9.49,
+          "final_equity": 10949.25,
+          "trades": 82,
+          "max_drawdown_pct": 4.41
+        },
+        "worst_month": {
+          "month": "2022-06",
+          "start_date": "2022-06-01",
+          "end_date": "2022-06-30",
+          "return_pct": -14.88,
+          "final_equity": 8512.07,
+          "trades": 66,
+          "max_drawdown_pct": 16.13
+        },
+        "months_over_100pct": 0,
+        "months_over_500pct": 0,
+        "months_loss_over_50pct": 0,
+        "worst_month_drawdown_pct": 17.28,
+        "compounded_return_pct": -57.72,
+        "compounded_multiple": 0.423,
+        "total_trades": 4506
+      },
+      "months": [
+        {
+          "month": "2021-11",
+          "start_date": "2021-11-15",
+          "end_date": "2021-11-30",
+          "return_pct": 0.0,
+          "final_equity": 10000.0,
+          "trades": 0,
+          "max_drawdown_pct": 0.0
+        },
+        {
+          "month": "2021-12",
+          "start_date": "2021-12-01",
+          "end_date": "2021-12-31",
+          "return_pct": -0.29,
+          "final_equity": 9970.61,
+          "trades": 38,
+          "max_drawdown_pct": 4.58
+        },
+        {
+          "month": "2022-01",
+          "start_date": "2022-01-03",
+          "end_date": "2022-01-31",
+          "return_pct": -3.07,
+          "final_equity": 9693.19,
+          "trades": 64,
+          "max_drawdown_pct": 4.72
+        },
+        {
+          "month": "2022-02",
+          "start_date": "2022-02-01",
+          "end_date": "2022-02-28",
+          "return_pct": 5.01,
+          "final_equity": 10501.4,
+          "trades": 62,
+          "max_drawdown_pct": 4.36
+        },
+        {
+          "month": "2022-03",
+          "start_date": "2022-03-01",
+          "end_date": "2022-03-31",
+          "return_pct": 1.95,
+          "final_equity": 10195.3,
+          "trades": 86,
+          "max_drawdown_pct": 7.86
+        },
+        {
+          "month": "2022-04",
+          "start_date": "2022-04-01",
+          "end_date": "2022-04-29",
+          "return_pct": -1.77,
+          "final_equity": 9822.87,
+          "trades": 80,
+          "max_drawdown_pct": 5.03
+        },
+        {
+          "month": "2022-05",
+          "start_date": "2022-05-02",
+          "end_date": "2022-05-31",
+          "return_pct": 3.12,
+          "final_equity": 10312.31,
+          "trades": 58,
+          "max_drawdown_pct": 8.28
+        },
+        {
+          "month": "2022-06",
+          "start_date": "2022-06-01",
+          "end_date": "2022-06-30",
+          "return_pct": -14.88,
+          "final_equity": 8512.07,
+          "trades": 66,
+          "max_drawdown_pct": 16.13
+        },
+        {
+          "month": "2022-07",
+          "start_date": "2022-07-01",
+          "end_date": "2022-07-29",
+          "return_pct": -5.67,
+          "final_equity": 9432.84,
+          "trades": 86,
+          "max_drawdown_pct": 8.19
+        },
+        {
+          "month": "2022-08",
+          "start_date": "2022-08-01",
+          "end_date": "2022-08-31",
+          "return_pct": -1.74,
+          "final_equity": 9825.54,
+          "trades": 74,
+          "max_drawdown_pct": 7.92
+        },
+        {
+          "month": "2022-09",
+          "start_date": "2022-09-01",
+          "end_date": "2022-09-30",
+          "return_pct": -14.49,
+          "final_equity": 8551.14,
+          "trades": 68,
+          "max_drawdown_pct": 14.49
+        },
+        {
+          "month": "2022-10",
+          "start_date": "2022-10-03",
+          "end_date": "2022-10-31",
+          "return_pct": 9.49,
+          "final_equity": 10949.25,
+          "trades": 82,
+          "max_drawdown_pct": 4.41
+        },
+        {
+          "month": "2022-11",
+          "start_date": "2022-11-01",
+          "end_date": "2022-11-30",
+          "return_pct": -2.14,
+          "final_equity": 9785.77,
+          "trades": 82,
+          "max_drawdown_pct": 6.03
+        },
+        {
+          "month": "2022-12",
+          "start_date": "2022-12-01",
+          "end_date": "2022-12-30",
+          "return_pct": 0.0,
+          "final_equity": 10000.22,
+          "trades": 68,
+          "max_drawdown_pct": 3.83
+        },
+        {
+          "month": "2023-01",
+          "start_date": "2023-01-03",
+          "end_date": "2023-01-31",
+          "return_pct": 9.19,
+          "final_equity": 10919.08,
+          "trades": 52,
+          "max_drawdown_pct": 2.51
+        },
+        {
+          "month": "2023-02",
+          "start_date": "2023-02-01",
+          "end_date": "2023-02-28",
+          "return_pct": -1.99,
+          "final_equity": 9801.25,
+          "trades": 74,
+          "max_drawdown_pct": 6.64
+        },
+        {
+          "month": "2023-03",
+          "start_date": "2023-03-01",
+          "end_date": "2023-03-31",
+          "return_pct": -0.46,
+          "final_equity": 9953.98,
+          "trades": 62,
+          "max_drawdown_pct": 6.76
+        },
+        {
+          "month": "2023-04",
+          "start_date": "2023-04-03",
+          "end_date": "2023-04-28",
+          "return_pct": -10.19,
+          "final_equity": 8981.35,
+          "trades": 80,
+          "max_drawdown_pct": 10.19
+        },
+        {
+          "month": "2023-05",
+          "start_date": "2023-05-01",
+          "end_date": "2023-05-31",
+          "return_pct": -2.98,
+          "final_equity": 9702.44,
+          "trades": 76,
+          "max_drawdown_pct": 5.22
+        },
+        {
+          "month": "2023-06",
+          "start_date": "2023-06-01",
+          "end_date": "2023-06-30",
+          "return_pct": 3.27,
+          "final_equity": 10327.16,
+          "trades": 52,
+          "max_drawdown_pct": 5.66
+        },
+        {
+          "month": "2023-07",
+          "start_date": "2023-07-03",
+          "end_date": "2023-07-31",
+          "return_pct": 1.57,
+          "final_equity": 10157.41,
+          "trades": 60,
+          "max_drawdown_pct": 3.06
+        },
+        {
+          "month": "2023-08",
+          "start_date": "2023-08-01",
+          "end_date": "2023-08-31",
+          "return_pct": -1.71,
+          "final_equity": 9829.12,
+          "trades": 70,
+          "max_drawdown_pct": 6.18
+        },
+        {
+          "month": "2023-09",
+          "start_date": "2023-09-01",
+          "end_date": "2023-09-29",
+          "return_pct": -6.84,
+          "final_equity": 9316.3,
+          "trades": 70,
+          "max_drawdown_pct": 7.47
+        },
+        {
+          "month": "2023-10",
+          "start_date": "2023-10-02",
+          "end_date": "2023-10-31",
+          "return_pct": -2.23,
+          "final_equity": 9777.06,
+          "trades": 84,
+          "max_drawdown_pct": 6.82
+        },
+        {
+          "month": "2023-11",
+          "start_date": "2023-11-01",
+          "end_date": "2023-11-30",
+          "return_pct": 6.72,
+          "final_equity": 10671.86,
+          "trades": 38,
+          "max_drawdown_pct": 4.62
+        },
+        {
+          "month": "2023-12",
+          "start_date": "2023-12-01",
+          "end_date": "2023-12-29",
+          "return_pct": 2.27,
+          "final_equity": 10226.61,
+          "trades": 68,
+          "max_drawdown_pct": 3.36
+        },
+        {
+          "month": "2024-01",
+          "start_date": "2024-01-02",
+          "end_date": "2024-01-31",
+          "return_pct": 1.32,
+          "final_equity": 10132.18,
+          "trades": 84,
+          "max_drawdown_pct": 3.47
+        },
+        {
+          "month": "2024-02",
+          "start_date": "2024-02-01",
+          "end_date": "2024-02-29",
+          "return_pct": -2.68,
+          "final_equity": 9731.81,
+          "trades": 78,
+          "max_drawdown_pct": 6.7
+        },
+        {
+          "month": "2024-03",
+          "start_date": "2024-03-01",
+          "end_date": "2024-03-28",
+          "return_pct": -3.61,
+          "final_equity": 9638.81,
+          "trades": 72,
+          "max_drawdown_pct": 7.92
+        },
+        {
+          "month": "2024-04",
+          "start_date": "2024-04-01",
+          "end_date": "2024-04-30",
+          "return_pct": -7.1,
+          "final_equity": 9290.18,
+          "trades": 80,
+          "max_drawdown_pct": 10.05
+        },
+        {
+          "month": "2024-05",
+          "start_date": "2024-05-01",
+          "end_date": "2024-05-31",
+          "return_pct": -5.3,
+          "final_equity": 9469.74,
+          "trades": 84,
+          "max_drawdown_pct": 5.38
+        },
+        {
+          "month": "2024-06",
+          "start_date": "2024-06-03",
+          "end_date": "2024-06-28",
+          "return_pct": -2.71,
+          "final_equity": 9729.24,
+          "trades": 78,
+          "max_drawdown_pct": 6.65
+        },
+        {
+          "month": "2024-07",
+          "start_date": "2024-07-01",
+          "end_date": "2024-07-31",
+          "return_pct": 2.37,
+          "final_equity": 10236.7,
+          "trades": 94,
+          "max_drawdown_pct": 7.75
+        },
+        {
+          "month": "2024-08",
+          "start_date": "2024-08-01",
+          "end_date": "2024-08-30",
+          "return_pct": -1.72,
+          "final_equity": 9827.79,
+          "trades": 86,
+          "max_drawdown_pct": 4.84
+        },
+        {
+          "month": "2024-09",
+          "start_date": "2024-09-03",
+          "end_date": "2024-09-30",
+          "return_pct": 0.74,
+          "final_equity": 10073.53,
+          "trades": 84,
+          "max_drawdown_pct": 4.62
+        },
+        {
+          "month": "2024-10",
+          "start_date": "2024-10-01",
+          "end_date": "2024-10-31",
+          "return_pct": -1.5,
+          "final_equity": 9850.03,
+          "trades": 94,
+          "max_drawdown_pct": 4.1
+        },
+        {
+          "month": "2024-11",
+          "start_date": "2024-11-01",
+          "end_date": "2024-11-29",
+          "return_pct": 9.14,
+          "final_equity": 10913.61,
+          "trades": 74,
+          "max_drawdown_pct": 3.45
+        },
+        {
+          "month": "2024-12",
+          "start_date": "2024-12-02",
+          "end_date": "2024-12-31",
+          "return_pct": -2.49,
+          "final_equity": 9750.82,
+          "trades": 82,
+          "max_drawdown_pct": 5.67
+        },
+        {
+          "month": "2025-01",
+          "start_date": "2025-01-02",
+          "end_date": "2025-01-31",
+          "return_pct": -6.52,
+          "final_equity": 9348.38,
+          "trades": 102,
+          "max_drawdown_pct": 7.09
+        },
+        {
+          "month": "2025-02",
+          "start_date": "2025-02-03",
+          "end_date": "2025-02-28",
+          "return_pct": -1.06,
+          "final_equity": 9893.67,
+          "trades": 76,
+          "max_drawdown_pct": 5.43
+        },
+        {
+          "month": "2025-03",
+          "start_date": "2025-03-03",
+          "end_date": "2025-03-31",
+          "return_pct": -2.7,
+          "final_equity": 9730.16,
+          "trades": 70,
+          "max_drawdown_pct": 5.56
+        },
+        {
+          "month": "2025-04",
+          "start_date": "2025-04-01",
+          "end_date": "2025-04-30",
+          "return_pct": -14.64,
+          "final_equity": 8535.75,
+          "trades": 60,
+          "max_drawdown_pct": 17.28
+        },
+        {
+          "month": "2025-05",
+          "start_date": "2025-05-01",
+          "end_date": "2025-05-30",
+          "return_pct": 1.68,
+          "final_equity": 10168.07,
+          "trades": 68,
+          "max_drawdown_pct": 3.38
+        },
+        {
+          "month": "2025-06",
+          "start_date": "2025-06-02",
+          "end_date": "2025-06-30",
+          "return_pct": 1.17,
+          "final_equity": 10116.9,
+          "trades": 84,
+          "max_drawdown_pct": 3.53
+        },
+        {
+          "month": "2025-07",
+          "start_date": "2025-07-01",
+          "end_date": "2025-07-31",
+          "return_pct": -1.24,
+          "final_equity": 9876.42,
+          "trades": 84,
+          "max_drawdown_pct": 6.53
+        },
+        {
+          "month": "2025-08",
+          "start_date": "2025-08-01",
+          "end_date": "2025-08-29",
+          "return_pct": 3.29,
+          "final_equity": 10329.09,
+          "trades": 98,
+          "max_drawdown_pct": 2.18
+        },
+        {
+          "month": "2025-09",
+          "start_date": "2025-09-02",
+          "end_date": "2025-09-30",
+          "return_pct": 2.25,
+          "final_equity": 10224.68,
+          "trades": 62,
+          "max_drawdown_pct": 1.81
+        },
+        {
+          "month": "2025-10",
+          "start_date": "2025-10-01",
+          "end_date": "2025-10-31",
+          "return_pct": -6.62,
+          "final_equity": 9337.75,
+          "trades": 92,
+          "max_drawdown_pct": 7.15
+        },
+        {
+          "month": "2025-11",
+          "start_date": "2025-11-03",
+          "end_date": "2025-11-28",
+          "return_pct": 2.88,
+          "final_equity": 10287.53,
+          "trades": 80,
+          "max_drawdown_pct": 2.57
+        },
+        {
+          "month": "2025-12",
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-31",
+          "return_pct": -0.7,
+          "final_equity": 9930.43,
+          "trades": 60,
+          "max_drawdown_pct": 4.29
+        },
+        {
+          "month": "2026-01",
+          "start_date": "2026-01-02",
+          "end_date": "2026-01-30",
+          "return_pct": 4.83,
+          "final_equity": 10483.23,
+          "trades": 64,
+          "max_drawdown_pct": 2.36
+        },
+        {
+          "month": "2026-02",
+          "start_date": "2026-02-02",
+          "end_date": "2026-02-27",
+          "return_pct": 0.35,
+          "final_equity": 10034.61,
+          "trades": 90,
+          "max_drawdown_pct": 7.75
+        },
+        {
+          "month": "2026-03",
+          "start_date": "2026-03-02",
+          "end_date": "2026-03-31",
+          "return_pct": 7.04,
+          "final_equity": 10704.37,
+          "trades": 86,
+          "max_drawdown_pct": 3.78
+        },
+        {
+          "month": "2026-04",
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30",
+          "return_pct": -4.47,
+          "final_equity": 9552.92,
+          "trades": 80,
+          "max_drawdown_pct": 6.76
+        },
+        {
+          "month": "2026-05",
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-29",
+          "return_pct": 2.49,
+          "final_equity": 10248.53,
+          "trades": 82,
+          "max_drawdown_pct": 2.76
+        },
+        {
+          "month": "2026-06",
+          "start_date": "2026-06-01",
+          "end_date": "2026-06-30",
+          "return_pct": -1.47,
+          "final_equity": 9853.3,
+          "trades": 90,
+          "max_drawdown_pct": 7.83
+        },
+        {
+          "month": "2026-07",
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31",
+          "return_pct": -5.57,
+          "final_equity": 9442.59,
+          "trades": 88,
+          "max_drawdown_pct": 7.19
+        },
+        {
+          "month": "2026-08",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-31",
+          "return_pct": -0.01,
+          "final_equity": 9998.76,
+          "trades": 74,
+          "max_drawdown_pct": 4.59
+        },
+        {
+          "month": "2026-09",
+          "start_date": "2026-09-01",
+          "end_date": "2026-09-30",
+          "return_pct": -6.49,
+          "final_equity": 9351.08,
+          "trades": 86,
+          "max_drawdown_pct": 7.69
+        },
+        {
+          "month": "2026-10",
+          "start_date": "2026-10-01",
+          "end_date": "2026-10-30",
+          "return_pct": -9.41,
+          "final_equity": 9059.26,
+          "trades": 86,
+          "max_drawdown_pct": 10.12
+        },
+        {
+          "month": "2026-11",
+          "start_date": "2026-11-02",
+          "end_date": "2026-11-13",
+          "return_pct": -0.65,
+          "final_equity": 9934.76,
+          "trades": 54,
+          "max_drawdown_pct": 3.92
+        }
+      ]
+    },
+    "Neural AI": {
+      "parameters": {
+        "entry": 0.3,
+        "exit": -0.2,
+        "max_entries": 5,
+        "long_pct": 0.2,
+        "short_pct": 0.15,
+        "allow_short": true,
+        "retrain_bars": 60
+      },
+      "summary": {
+        "months": 61,
+        "positive_months": 30,
+        "negative_months": 25,
+        "flat_months": 6,
+        "win_rate_pct": 49.2,
+        "average_month_pct": 0.46,
+        "median_month_pct": 0.0,
+        "stdev_month_pct": 5.0,
+        "best_month": {
+          "month": "2026-04",
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30",
+          "return_pct": 12.58,
+          "final_equity": 11258.43,
+          "trades": 142,
+          "max_drawdown_pct": 3.39
+        },
+        "worst_month": {
+          "month": "2023-03",
+          "start_date": "2023-03-01",
+          "end_date": "2023-03-31",
+          "return_pct": -9.13,
+          "final_equity": 9086.72,
+          "trades": 132,
+          "max_drawdown_pct": 15.55
+        },
+        "months_over_100pct": 0,
+        "months_over_500pct": 0,
+        "months_loss_over_50pct": 0,
+        "worst_month_drawdown_pct": 15.55,
+        "compounded_return_pct": 23.04,
+        "compounded_multiple": 1.23,
+        "total_trades": 7574
+      },
+      "months": [
+        {
+          "month": "2021-11",
+          "start_date": "2021-11-15",
+          "end_date": "2021-11-30",
+          "return_pct": 0.0,
+          "final_equity": 10000.0,
+          "trades": 0,
+          "max_drawdown_pct": 0.0
+        },
+        {
+          "month": "2021-12",
+          "start_date": "2021-12-01",
+          "end_date": "2021-12-31",
+          "return_pct": 0.0,
+          "final_equity": 10000.0,
+          "trades": 0,
+          "max_drawdown_pct": 0.0
+        },
+        {
+          "month": "2022-01",
+          "start_date": "2022-01-03",
+          "end_date": "2022-01-31",
+          "return_pct": 0.0,
+          "final_equity": 10000.0,
+          "trades": 0,
+          "max_drawdown_pct": 0.0
+        },
+        {
+          "month": "2022-02",
+          "start_date": "2022-02-01",
+          "end_date": "2022-02-28",
+          "return_pct": 0.0,
+          "final_equity": 10000.0,
+          "trades": 0,
+          "max_drawdown_pct": 0.0
+        },
+        {
+          "month": "2022-03",
+          "start_date": "2022-03-01",
+          "end_date": "2022-03-31",
+          "return_pct": 0.0,
+          "final_equity": 10000.0,
+          "trades": 0,
+          "max_drawdown_pct": 0.0
+        },
+        {
+          "month": "2022-04",
+          "start_date": "2022-04-01",
+          "end_date": "2022-04-29",
+          "return_pct": 0.0,
+          "final_equity": 10000.0,
+          "trades": 0,
+          "max_drawdown_pct": 0.0
+        },
+        {
+          "month": "2022-05",
+          "start_date": "2022-05-02",
+          "end_date": "2022-05-31",
+          "return_pct": 9.26,
+          "final_equity": 10925.82,
+          "trades": 96,
+          "max_drawdown_pct": 3.62
+        },
+        {
+          "month": "2022-06",
+          "start_date": "2022-06-01",
+          "end_date": "2022-06-30",
+          "return_pct": -7.5,
+          "final_equity": 9249.71,
+          "trades": 126,
+          "max_drawdown_pct": 12.24
+        },
+        {
+          "month": "2022-07",
+          "start_date": "2022-07-01",
+          "end_date": "2022-07-29",
+          "return_pct": -5.69,
+          "final_equity": 9431.06,
+          "trades": 108,
+          "max_drawdown_pct": 7.5
+        },
+        {
+          "month": "2022-08",
+          "start_date": "2022-08-01",
+          "end_date": "2022-08-31",
+          "return_pct": 0.3,
+          "final_equity": 10030.02,
+          "trades": 122,
+          "max_drawdown_pct": 4.51
+        },
+        {
+          "month": "2022-09",
+          "start_date": "2022-09-01",
+          "end_date": "2022-09-30",
+          "return_pct": -6.45,
+          "final_equity": 9355.36,
+          "trades": 142,
+          "max_drawdown_pct": 7.29
+        },
+        {
+          "month": "2022-10",
+          "start_date": "2022-10-03",
+          "end_date": "2022-10-31",
+          "return_pct": 8.55,
+          "final_equity": 10855.39,
+          "trades": 158,
+          "max_drawdown_pct": 3.97
+        },
+        {
+          "month": "2022-11",
+          "start_date": "2022-11-01",
+          "end_date": "2022-11-30",
+          "return_pct": 3.68,
+          "final_equity": 10367.63,
+          "trades": 148,
+          "max_drawdown_pct": 5.77
+        },
+        {
+          "month": "2022-12",
+          "start_date": "2022-12-01",
+          "end_date": "2022-12-30",
+          "return_pct": 1.91,
+          "final_equity": 10191.09,
+          "trades": 160,
+          "max_drawdown_pct": 3.75
+        },
+        {
+          "month": "2023-01",
+          "start_date": "2023-01-03",
+          "end_date": "2023-01-31",
+          "return_pct": 4.29,
+          "final_equity": 10429.12,
+          "trades": 144,
+          "max_drawdown_pct": 3.25
+        },
+        {
+          "month": "2023-02",
+          "start_date": "2023-02-01",
+          "end_date": "2023-02-28",
+          "return_pct": -1.6,
+          "final_equity": 9840.12,
+          "trades": 128,
+          "max_drawdown_pct": 3.19
+        },
+        {
+          "month": "2023-03",
+          "start_date": "2023-03-01",
+          "end_date": "2023-03-31",
+          "return_pct": -9.13,
+          "final_equity": 9086.72,
+          "trades": 132,
+          "max_drawdown_pct": 15.55
+        },
+        {
+          "month": "2023-04",
+          "start_date": "2023-04-03",
+          "end_date": "2023-04-28",
+          "return_pct": -1.09,
+          "final_equity": 9890.81,
+          "trades": 126,
+          "max_drawdown_pct": 2.31
+        },
+        {
+          "month": "2023-05",
+          "start_date": "2023-05-01",
+          "end_date": "2023-05-31",
+          "return_pct": -7.3,
+          "final_equity": 9269.85,
+          "trades": 118,
+          "max_drawdown_pct": 7.3
+        },
+        {
+          "month": "2023-06",
+          "start_date": "2023-06-01",
+          "end_date": "2023-06-30",
+          "return_pct": 2.33,
+          "final_equity": 10233.31,
+          "trades": 116,
+          "max_drawdown_pct": 3.58
+        },
+        {
+          "month": "2023-07",
+          "start_date": "2023-07-03",
+          "end_date": "2023-07-31",
+          "return_pct": 5.51,
+          "final_equity": 10551.0,
+          "trades": 90,
+          "max_drawdown_pct": 4.24
+        },
+        {
+          "month": "2023-08",
+          "start_date": "2023-08-01",
+          "end_date": "2023-08-31",
+          "return_pct": -2.65,
+          "final_equity": 9734.64,
+          "trades": 134,
+          "max_drawdown_pct": 6.79
+        },
+        {
+          "month": "2023-09",
+          "start_date": "2023-09-01",
+          "end_date": "2023-09-29",
+          "return_pct": -8.02,
+          "final_equity": 9198.22,
+          "trades": 108,
+          "max_drawdown_pct": 9.83
+        },
+        {
+          "month": "2023-10",
+          "start_date": "2023-10-02",
+          "end_date": "2023-10-31",
+          "return_pct": 0.16,
+          "final_equity": 10015.57,
+          "trades": 148,
+          "max_drawdown_pct": 6.88
+        },
+        {
+          "month": "2023-11",
+          "start_date": "2023-11-01",
+          "end_date": "2023-11-30",
+          "return_pct": 8.15,
+          "final_equity": 10815.35,
+          "trades": 142,
+          "max_drawdown_pct": 2.0
+        },
+        {
+          "month": "2023-12",
+          "start_date": "2023-12-01",
+          "end_date": "2023-12-29",
+          "return_pct": -4.93,
+          "final_equity": 9506.85,
+          "trades": 124,
+          "max_drawdown_pct": 5.62
+        },
+        {
+          "month": "2024-01",
+          "start_date": "2024-01-02",
+          "end_date": "2024-01-31",
+          "return_pct": -1.63,
+          "final_equity": 9837.4,
+          "trades": 144,
+          "max_drawdown_pct": 3.49
+        },
+        {
+          "month": "2024-02",
+          "start_date": "2024-02-01",
+          "end_date": "2024-02-29",
+          "return_pct": -1.95,
+          "final_equity": 9805.01,
+          "trades": 150,
+          "max_drawdown_pct": 4.73
+        },
+        {
+          "month": "2024-03",
+          "start_date": "2024-03-01",
+          "end_date": "2024-03-28",
+          "return_pct": 0.35,
+          "final_equity": 10035.24,
+          "trades": 164,
+          "max_drawdown_pct": 2.81
+        },
+        {
+          "month": "2024-04",
+          "start_date": "2024-04-01",
+          "end_date": "2024-04-30",
+          "return_pct": -8.33,
+          "final_equity": 9167.34,
+          "trades": 138,
+          "max_drawdown_pct": 8.41
+        },
+        {
+          "month": "2024-05",
+          "start_date": "2024-05-01",
+          "end_date": "2024-05-31",
+          "return_pct": 5.03,
+          "final_equity": 10503.14,
+          "trades": 152,
+          "max_drawdown_pct": 2.04
+        },
+        {
+          "month": "2024-06",
+          "start_date": "2024-06-03",
+          "end_date": "2024-06-28",
+          "return_pct": 0.62,
+          "final_equity": 10062.16,
+          "trades": 126,
+          "max_drawdown_pct": 2.81
+        },
+        {
+          "month": "2024-07",
+          "start_date": "2024-07-01",
+          "end_date": "2024-07-31",
+          "return_pct": -0.83,
+          "final_equity": 9916.92,
+          "trades": 158,
+          "max_drawdown_pct": 4.34
+        },
+        {
+          "month": "2024-08",
+          "start_date": "2024-08-01",
+          "end_date": "2024-08-30",
+          "return_pct": 1.43,
+          "final_equity": 10143.49,
+          "trades": 160,
+          "max_drawdown_pct": 3.67
+        },
+        {
+          "month": "2024-09",
+          "start_date": "2024-09-03",
+          "end_date": "2024-09-30",
+          "return_pct": -0.06,
+          "final_equity": 9993.83,
+          "trades": 156,
+          "max_drawdown_pct": 3.38
+        },
+        {
+          "month": "2024-10",
+          "start_date": "2024-10-01",
+          "end_date": "2024-10-31",
+          "return_pct": -4.81,
+          "final_equity": 9519.48,
+          "trades": 174,
+          "max_drawdown_pct": 6.4
+        },
+        {
+          "month": "2024-11",
+          "start_date": "2024-11-01",
+          "end_date": "2024-11-29",
+          "return_pct": 10.37,
+          "final_equity": 11037.05,
+          "trades": 154,
+          "max_drawdown_pct": 2.71
+        },
+        {
+          "month": "2024-12",
+          "start_date": "2024-12-02",
+          "end_date": "2024-12-31",
+          "return_pct": -6.38,
+          "final_equity": 9362.42,
+          "trades": 154,
+          "max_drawdown_pct": 7.77
+        },
+        {
+          "month": "2025-01",
+          "start_date": "2025-01-02",
+          "end_date": "2025-01-31",
+          "return_pct": 2.36,
+          "final_equity": 10236.43,
+          "trades": 146,
+          "max_drawdown_pct": 5.15
+        },
+        {
+          "month": "2025-02",
+          "start_date": "2025-02-03",
+          "end_date": "2025-02-28",
+          "return_pct": 5.98,
+          "final_equity": 10597.94,
+          "trades": 134,
+          "max_drawdown_pct": 2.31
+        },
+        {
+          "month": "2025-03",
+          "start_date": "2025-03-03",
+          "end_date": "2025-03-31",
+          "return_pct": 6.35,
+          "final_equity": 10635.44,
+          "trades": 104,
+          "max_drawdown_pct": 8.03
+        },
+        {
+          "month": "2025-04",
+          "start_date": "2025-04-01",
+          "end_date": "2025-04-30",
+          "return_pct": 10.57,
+          "final_equity": 11056.96,
+          "trades": 146,
+          "max_drawdown_pct": 11.3
+        },
+        {
+          "month": "2025-05",
+          "start_date": "2025-05-01",
+          "end_date": "2025-05-30",
+          "return_pct": 0.8,
+          "final_equity": 10079.68,
+          "trades": 142,
+          "max_drawdown_pct": 2.41
+        },
+        {
+          "month": "2025-06",
+          "start_date": "2025-06-02",
+          "end_date": "2025-06-30",
+          "return_pct": -2.94,
+          "final_equity": 9705.83,
+          "trades": 130,
+          "max_drawdown_pct": 4.34
+        },
+        {
+          "month": "2025-07",
+          "start_date": "2025-07-01",
+          "end_date": "2025-07-31",
+          "return_pct": 4.61,
+          "final_equity": 10460.62,
+          "trades": 152,
+          "max_drawdown_pct": 2.79
+        },
+        {
+          "month": "2025-08",
+          "start_date": "2025-08-01",
+          "end_date": "2025-08-29",
+          "return_pct": -3.89,
+          "final_equity": 9611.48,
+          "trades": 156,
+          "max_drawdown_pct": 4.76
+        },
+        {
+          "month": "2025-09",
+          "start_date": "2025-09-02",
+          "end_date": "2025-09-30",
+          "return_pct": 2.26,
+          "final_equity": 10225.71,
+          "trades": 146,
+          "max_drawdown_pct": 1.4
+        },
+        {
+          "month": "2025-10",
+          "start_date": "2025-10-01",
+          "end_date": "2025-10-31",
+          "return_pct": 3.79,
+          "final_equity": 10379.21,
+          "trades": 170,
+          "max_drawdown_pct": 2.64
+        },
+        {
+          "month": "2025-11",
+          "start_date": "2025-11-03",
+          "end_date": "2025-11-28",
+          "return_pct": -0.33,
+          "final_equity": 9967.35,
+          "trades": 132,
+          "max_drawdown_pct": 5.18
+        },
+        {
+          "month": "2025-12",
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-31",
+          "return_pct": -4.3,
+          "final_equity": 9569.6,
+          "trades": 148,
+          "max_drawdown_pct": 4.3
+        },
+        {
+          "month": "2026-01",
+          "start_date": "2026-01-02",
+          "end_date": "2026-01-30",
+          "return_pct": 2.85,
+          "final_equity": 10284.71,
+          "trades": 124,
+          "max_drawdown_pct": 6.58
+        },
+        {
+          "month": "2026-02",
+          "start_date": "2026-02-02",
+          "end_date": "2026-02-27",
+          "return_pct": 5.08,
+          "final_equity": 10508.46,
+          "trades": 108,
+          "max_drawdown_pct": 3.04
+        },
+        {
+          "month": "2026-03",
+          "start_date": "2026-03-02",
+          "end_date": "2026-03-31",
+          "return_pct": 1.65,
+          "final_equity": 10165.12,
+          "trades": 140,
+          "max_drawdown_pct": 5.19
+        },
+        {
+          "month": "2026-04",
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30",
+          "return_pct": 12.58,
+          "final_equity": 11258.43,
+          "trades": 142,
+          "max_drawdown_pct": 3.39
+        },
+        {
+          "month": "2026-05",
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-29",
+          "return_pct": 6.82,
+          "final_equity": 10682.24,
+          "trades": 142,
+          "max_drawdown_pct": 4.03
+        },
+        {
+          "month": "2026-06",
+          "start_date": "2026-06-01",
+          "end_date": "2026-06-30",
+          "return_pct": 1.5,
+          "final_equity": 10150.12,
+          "trades": 162,
+          "max_drawdown_pct": 4.2
+        },
+        {
+          "month": "2026-07",
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31",
+          "return_pct": -1.74,
+          "final_equity": 9826.32,
+          "trades": 138,
+          "max_drawdown_pct": 5.94
+        },
+        {
+          "month": "2026-08",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-31",
+          "return_pct": 2.72,
+          "final_equity": 10272.17,
+          "trades": 150,
+          "max_drawdown_pct": 3.16
+        },
+        {
+          "month": "2026-09",
+          "start_date": "2026-09-01",
+          "end_date": "2026-09-30",
+          "return_pct": -6.04,
+          "final_equity": 9395.75,
+          "trades": 148,
+          "max_drawdown_pct": 10.56
+        },
+        {
+          "month": "2026-10",
+          "start_date": "2026-10-01",
+          "end_date": "2026-10-30",
+          "return_pct": -5.64,
+          "final_equity": 9435.98,
+          "trades": 152,
+          "max_drawdown_pct": 6.45
+        },
+        {
+          "month": "2026-11",
+          "start_date": "2026-11-02",
+          "end_date": "2026-11-13",
+          "return_pct": -0.3,
+          "final_equity": 9969.72,
+          "trades": 62,
+          "max_drawdown_pct": 3.7
+        }
+      ]
+    }
+  }
+}

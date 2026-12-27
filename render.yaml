@@ -10,12 +10,15 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.3"
-      # Replay boots paused; press Start, or set 1 to autostart.
+      # The deployed simulator runs live mode and starts itself.
       - key: SIM_AUTOSTART
-        value: "0"
+        value: "1"
       # Boot mode: replay (historical) or live (real quotes during the US session).
       - key: SIM_MODE
-        value: "replay"
+        value: "live"
+      # Aggressive live profile: larger positions, more names and short selling.
+      - key: RISK_PROFILE
+        value: "aggressive"
       # Yahoo Finance market data: no API key required.
       - key: MARKET_DATA_SOURCE
         value: "yahoo"
@@ -23,11 +26,13 @@ services:
         value: "24"
       - key: MARKET_HISTORY_RANGE
         value: "5y"
-      # Live mode cadence.
+      # Live mode cadence. The daily reload keeps live mode on and rechecks prices.
       - key: LIVE_POLL_SECONDS
         value: "60"
       - key: LIVE_DECISION_SECONDS
         value: "300"
+      - key: LIVE_RELOAD_SECONDS
+        value: "86400"
       # The backend pings RENDER_EXTERNAL_URL/api/health while awake.
       - key: SELF_KEEPALIVE_SECONDS
         value: "60"

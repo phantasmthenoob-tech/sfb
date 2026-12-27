@@ -18,7 +18,7 @@ class Repository:
     def seed_accounts(self, settings: Settings, now: str) -> None:
         """Create missing competition accounts without disturbing existing ones."""
         agents = [
-            ("Price AI", "price", "Technical signals from historical prices, volume and momentum."),
+            ("Price AI", "price", "Technical signals from historical closing prices and momentum."),
             ("News AI", "news", "Sentiment signals derived from financial headlines."),
             ("Combined AI", "combined", "Blends price momentum with news sentiment."),
             (

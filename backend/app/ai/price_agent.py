@@ -1,4 +1,4 @@
-"""Agent A: technical signals from price history and volume only."""
+"""Agent A: technical signals from closing prices only (SMA5/SMA20 trend and 10-bar momentum)."""
 from __future__ import annotations
 
 from .base_agent import BaseAgent, MarketContext, Signal

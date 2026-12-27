@@ -66,6 +66,7 @@ class SimulationEngine:
         self.live_quotes: dict = {}
         self._last_live_poll = 0.0
         self._last_live_decision = 0.0
+        self._last_live_reload = 0.0
         self._live_lock = threading.RLock()
         self._task: asyncio.Task | None = None
         self._shutdown = False
@@ -99,7 +100,9 @@ class SimulationEngine:
             "session_date": None,
             "poll_seconds": self.settings.live_poll_seconds,
             "decision_seconds": self.settings.live_decision_seconds,
+            "reload_seconds": self.settings.live_reload_seconds,
             "last_decision": None,
+            "last_reload": None,
             "error": None,
         }
 
@@ -146,8 +149,8 @@ class SimulationEngine:
         self.speed = int(run["speed"]) if int(run["speed"]) in SPEED_OPTIONS else self.settings.default_speed
         self.status = run["status"]
         if self.mode == MODE_LIVE:
-            if self.status == STATUS_COMPLETED:
-                self.status = STATUS_RUNNING
+            # Live mode is always on: a restart never leaves it paused.
+            self.status = STATUS_RUNNING
             self.cursor = self.total_bars - 1
         self.last_prices = self.repo.prices_at(self.cursor)
         manual = self.repo.get_manual_portfolio()
@@ -651,6 +654,35 @@ class SimulationEngine:
         self._publish()
         return True
 
+    def live_daily_reload(self) -> bool:
+        """Daily live self-check: stay on, refresh daily bars, poll and decide.
+
+        Runs once every ``LIVE_RELOAD_SECONDS`` while live mode is active. It
+        forces the clock back to running, refreshes completed daily sessions
+        when due, resets the poll/decision timers and immediately checks prices
+        so the agents can buy, sell, short or cover on the next fill.
+        """
+        with self._live_lock:
+            if self.mode != MODE_LIVE:
+                return False
+            self.status = STATUS_RUNNING
+            try:
+                self.refresh_data_if_due()
+            except Exception:  # pragma: no cover - network failures are non-fatal
+                logger.warning("Daily live data refresh failed", exc_info=True)
+            self._last_live_decision = 0.0
+            self._last_live_poll = 0.0
+            self.live_info["last_reload"] = datetime.now(timezone.utc).isoformat()
+            try:
+                self._live_tick()
+            except Exception:  # pragma: no cover - keep the demo alive
+                logger.warning("Daily live poll failed", exc_info=True)
+            self._persist()
+            self._publish()
+            self._last_live_reload = time.monotonic()
+            logger.info("Live daily reload complete; status=%s", self.status)
+            return True
+
     def _ensure_live_session(self, snapshot: LiveSnapshot) -> bool:
         """Create or update one forming bar for today's session."""
         session_date = snapshot.session_date
@@ -774,6 +806,7 @@ class SimulationEngine:
         last_publish = 0.0
         last_data_check = time.monotonic()
         last_keepalive = time.monotonic()
+        last_live_reload = time.monotonic()
         while not self._shutdown:
             if self.mode == MODE_LIVE:
                 await asyncio.sleep(1.0)
@@ -801,6 +834,17 @@ class SimulationEngine:
                 if advanced and now - last_publish >= 0.1:
                     last_publish = now
                     self._publish()
+            if (
+                self.mode == MODE_LIVE
+                and time.monotonic() - last_live_reload
+                >= max(1.0, self.settings.live_reload_seconds)
+            ):
+                last_live_reload = time.monotonic()
+                try:
+                    await asyncio.to_thread(self.live_daily_reload)
+                except Exception:  # pragma: no cover - network failures are non-fatal
+                    logger.exception("Live daily reload failed")
+
             if time.monotonic() - last_data_check >= 900:
                 last_data_check = time.monotonic()
                 try:

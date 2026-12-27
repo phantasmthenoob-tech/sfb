@@ -135,11 +135,12 @@ def test_agents_compete_with_identical_starting_capital(tmp_path):
     engine = SimulationEngine(repo, settings)
     engine.initialize()
     strategies = {agent.model_type: agent for agent in engine.competition.agents}
-    assert strategies["price"].entry_threshold == pytest.approx(0.45)
-    assert strategies["news"].entry_threshold == pytest.approx(0.35)
-    assert strategies["combined"].entry_threshold == pytest.approx(0.45)
-    assert strategies["neural"].max_entries == 10
-    assert not any(agent.allow_short for agent in strategies.values())
+    assert strategies["price"].entry_threshold == pytest.approx(0.30)
+    assert strategies["news"].entry_threshold == pytest.approx(0.25)
+    assert strategies["combined"].entry_threshold == pytest.approx(0.30)
+    assert strategies["neural"].entry_threshold == pytest.approx(0.30)
+    assert strategies["neural"].max_entries == 5
+    assert all(agent.allow_short for agent in strategies.values())
     assert len(settings.stock_universe) == 120
     assert "SPY" in settings.etf_universe
     assert "SPY" not in settings.stock_universe
